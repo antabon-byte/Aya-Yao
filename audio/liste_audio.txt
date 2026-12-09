@@ -1,0 +1,187 @@
+﻿A.mp3
+Akwaba.mp3
+aya_et_yao_jeu.html
+B.mp3
+Bien Joué.mp3
+Bravo.mp3
+C.mp3
+cinq-.mp3
+Combienya-til depointssurle dé.mp3
+Complète la suite logique.mp3
+deux.mp3
+F.mp3
+liste_audio.txt
+M.mp3
+Magnifique.mp3
+O.mp3
+Oùsetrouvel'ovale.mp3
+Oùsetrouvel'étoile.mp3
+Oùsetrouvelecarré.mp3
+Oùsetrouvelecercle.mp3
+Oùsetrouvelecœur.mp3
+Oùsetrouvelelosange.mp3
+Oùsetrouvelerectangle.mp3
+Oùsetrouveletriangle.mp3
+P.mp3
+quatre.mp3
+Quelle est la première lettre de son prénom.mp3
+Quelle est la première lettre du mot ANANAS.mp3
+Quelle est la première lettre du mot CACAO.mp3
+Quelle est la première lettre du mot CALEBASSE.mp3
+Quelle est la première lettre du mot FLEUR.mp3
+Quelle est la première lettre du mot OISEAU.mp3
+Quelle est la première lettre du mot PAGNE.mp3
+Quelle est la première lettre du mot PANIER.mp3
+Quelle est la première lettre du mot PAPILLON.mp3
+Quelle est la première lettre du mot POISSON.mp3
+Quelle est la première lettre du mot RIZ.mp3
+Quelle est la première lettre du mot SAC.mp3
+Quelle est la première lettre du mot SOLEIL.mp3
+QuelleestlapremièrelettredumotBANANE.mp3
+QuelleestlapremièrelettredumotMANGUE.mp3
+R.mp3
+S.mp3
+six.mp3
+Super.mp3
+Touche l’image où l'ananas est devant la calebasse.mp3
+Touche l’image où l'ananas est devant la case.mp3
+Touche l’image où l'ananas est devant la table.mp3
+Touche l’image où l'ananas est devant le panier.mp3
+Touche l’image où l'ananas est sous la calebasse.mp3
+Touche l’image où l'ananas est sous la case.mp3
+Touche l’image où l'ananas est sous la table.mp3
+Touche l’image où l'ananas est sous le panier.mp3
+Touche l’image où l'ananas est sur la calebasse.mp3
+Touche l’image où l'ananas est sur la case.mp3
+Touche l’image où l'ananas est sur la table.mp3
+Touche l’image où l'ananas est sur le panier.mp3
+Touche l’image où l'ananas est à droite de la calebasse.mp3
+Touche l’image où l'ananas est à droite de la case.mp3
+Touche l’image où l'ananas est à droite de la table.mp3
+Touche l’image où l'ananas est à droite du panier.mp3
+Touche l’image où l'ananas est à gauche de la calebasse.mp3
+Touche l’image où l'ananas est à gauche de la case.mp3
+Touche l’image où l'ananas est à gauche de la table.mp3
+Touche l’image où l'ananas est à gauche du panier.mp3
+Touche l’image où la mangue est devant la calebasse.mp3
+Touche l’image où la mangue est devant la case.mp3
+Touche l’image où la mangue est devant la table.mp3
+Touche l’image où la mangue est devant le panier.mp3
+Touche l’image où la mangue est sous la calebasse.mp3
+Touche l’image où la mangue est sous la case.mp3
+Touche l’image où la mangue est sous la table.mp3
+Touche l’image où la mangue est sous le panier.mp3
+Touche l’image où la mangue est sur la calebasse.mp3
+Touche l’image où la mangue est sur la case.mp3
+Touche l’image où la mangue est sur la table.mp3
+Touche l’image où la mangue est sur le panier.mp3
+Touche l’image où la mangue est à droite de la calebasse.mp3
+Touche l’image où la mangue est à droite de la case.mp3
+Touche l’image où la mangue est à droite de la table.mp3
+Touche l’image où la mangue est à droite du panier.mp3
+Touche l’image où la mangue est à gauche de la calebasse.mp3
+Touche l’image où la mangue est à gauche de la case.mp3
+Touche l’image où la mangue est à gauche de la table.mp3
+Touche l’image où la mangue est à gauche du panier.mp3
+Touche l’image où le ballon est devant la calebasse.mp3
+Touche l’image où le ballon est devant la case.mp3
+Touche l’image où le ballon est devant la table.mp3
+Touche l’image où le ballon est devant le panier.mp3
+Touche l’image où le ballon est sous la calebasse.mp3
+Touche l’image où le ballon est sous la case.mp3
+Touche l’image où le ballon est sous la table.mp3
+Touche l’image où le ballon est sous le panier.mp3
+Touche l’image où le ballon est sur la calebasse.mp3
+Touche l’image où le ballon est sur la case.mp3
+Touche l’image où le ballon est sur la table .mp3
+Touche l’image où le ballon est sur le panier.mp3
+Touche l’image où le ballon est à droite de la calebasse.mp3
+Touche l’image où le ballon est à droite de la case.mp3
+Touche l’image où le ballon est à droite de la table.mp3
+Touche l’image où le ballon est à droite du panier.mp3
+Touche l’image où le ballon est à gauche de la calebasse (2).mp3
+Touche l’image où le ballon est à gauche de la case (2).mp3
+Touche l’image où le ballon est à gauche de la table (2).mp3
+Touche l’image où le ballon est à gauche du panier (2).mp3
+Touche l’image où le poisson est devant la calebasse.mp3
+Touche l’image où le poisson est devant la case.mp3
+Touche l’image où le poisson est devant la table.mp3
+Touche l’image où le poisson est devant le panier.mp3
+Touche l’image où le poisson est sous la calebasse.mp3
+Touche l’image où le poisson est sous la case.mp3
+Touche l’image où le poisson est sous la table.mp3
+Touche l’image où le poisson est sous le panier.mp3
+Touche l’image où le poisson est sur la calebasse.mp3
+Touche l’image où le poisson est sur la case.mp3
+Touche l’image où le poisson est sur la table.mp3
+Touche l’image où le poisson est sur le panier.mp3
+Touche l’image où le poisson est à droite de la calebasse.mp3
+Touche l’image où le poisson est à droite de la case.mp3
+Touche l’image où le poisson est à droite de la table.mp3
+Touche l’image où le poisson est à droite du panier.mp3
+Touche l’image où le poisson est à gauche de la caleb.mp3
+Touche l’image où le poisson est à gauche de la case.mp3
+Touche l’image où le poisson est à gauche de la table.mp3
+Touche l’image où le poisson est à gauche du panier.mp3
+Touche l’image où le tambour est devant la calebasse.mp3
+Touche l’image où le tambour est devant la case.mp3
+Touche l’image où le tambour est devant la table.mp3
+Touche l’image où le tambour est devant le panier.mp3
+Touche l’image où le tambour est sous la calebasse.mp3
+Touche l’image où le tambour est sous la case.mp3
+Touche l’image où le tambour est sous la table.mp3
+Touche l’image où le tambour est sous le panier.mp3
+Touche l’image où le tambour est sur la calebasse.mp3
+Touche l’image où le tambour est sur la case.mp3
+Touche l’image où le tambour est sur la table.mp3
+Touche l’image où le tambour est sur le panier.mp3
+Touche l’image où le tambour est à droite de la calebasse.mp3
+Touche l’image où le tambour est à droite de la case.mp3
+Touche l’image où le tambour est à droite de la table.mp3
+Touche l’image où le tambour est à droite du panier.mp3
+Touche l’image où le tambour est à gauche de la calebasse.mp3
+Touche l’image où le tambour est à gauche de la casee.mp3
+Touche l’image où le tambour est à gauche de la table.mp3
+Touche l’image où le tambour est à gauche du panier.mp3
+Touchelamoyennecalebasse.mp3
+Touchelamoyennecase.mp3
+Touchelamoyennemangue.mp3
+Touchelaplusgrandecalebasse.mp3
+Touchelaplusgrandecase.mp3
+Touchelaplusgrandemangue.mp3
+Touchelapluspetitecalebasse.mp3
+Touchelapluspetitecase.mp3
+Touchelapluspetitemangue.mp3
+Touchelemoyenananas.mp3
+Touchelemoyenballon.mp3
+Touchelemoyenpanier.mp3
+Touchelemoyenpoisson.mp3
+Touchelemoyentambour.mp3
+Toucheleplusgrandananas.mp3
+Toucheleplusgrandballon.mp3
+Toucheleplusgrandpanier.mp3
+Toucheleplusgrandpoisson.mp3
+Toucheleplusgrandtambour.mp3
+Touchelepluspetitananas.mp3
+Touchelepluspetitballon.mp3
+Touchelepluspetitpanier.mp3
+Touchelepluspetitpoisson.mp3
+Touchelepluspetittambour.mp3
+trois-.mp3
+TrouveAyaquiporteuneroberougeetjauneavecunpanier.mp3
+TrouveAyaquiporteunesalopetteverteetjauneavecuneardoise.mp3
+TrouveYaoavecsatenuebleueetorangeetsonballon.mp3
+TrouveYaoavecsatenuejauneetsondjembé.mp3
+Tu vois combien de papillon.mp3
+Tuvoiscombiend'ananas.mp3
+Tuvoiscombiend'arbre.mp3
+Tuvoiscombiendebanane.mp3
+Tuvoiscombiendecabossesdecacao.mp3
+Tuvoiscombiendecalebasse.mp3
+Tuvoiscombiendefleur.mp3
+Tuvoiscombiendemangues.mp3
+Tuvoiscombiendepaniers.mp3
+Tuvoiscombiendepoisson.mp3
+un.mp3
+Y.mp3
+Àtontourdecontinuerlasuite!.mp3
