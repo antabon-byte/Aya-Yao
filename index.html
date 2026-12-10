@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Aya et Yao — Petite & Moyenne Section</title>
+<title>Aya et Yao — Petite, Moyenne & Grande Section</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap">
 <style>
 :root {
@@ -19,6 +19,8 @@
   --grape: #7C87A5;
   --amber: #D48D4D;
   --teal: #4E8C91;
+  --gs-purple: #6D4C9E;
+  --gs-gold: #D99B26;
   --accent-border: #E47C43;
   --hero-grad-end: #E7F0E7;
   --font-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
@@ -101,11 +103,17 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
   color: #2E5A44;
   border: 1px solid rgba(77,143,120,.28);
   transition: transform .12s, background .2s;
+  white-space: nowrap;
 }
 .level-pill.ps {
   background: #FEF3D6;
   color: #8F4A17;
   border-color: rgba(228,124,67,.35);
+}
+.level-pill.gs {
+  background: linear-gradient(135deg, #F3EAFF, #FDF3D7);
+  color: #53327E;
+  border-color: rgba(109,76,158,.38);
 }
 .level-pill:active { transform: translateY(2px); }
 
@@ -149,6 +157,9 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
   background: linear-gradient(90deg, #E47C43, #F4C45B, #6A9B73);
   border-radius: 999px;
   transition: width .3s ease;
+}
+.progress-fill.gs-fill {
+  background: linear-gradient(90deg, #7C52B5, #D99B26, #4D8F78);
 }
 .progress-label {
   font-family: var(--font-display);
@@ -196,18 +207,18 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
   margin: -10px 0 0;
   font-size: clamp(1rem, 2.2vw, 1.15rem);
   color: #54665C;
-  max-width: 560px;
+  max-width: 640px;
 }
 .section-grid {
   width: 100%;
-  max-width: 880px;
+  max-width: 1080px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 .section-card {
   border-radius: 30px;
-  padding: 26px 22px;
+  padding: 24px 18px;
   background: #FFFEFA;
   border: 2px solid rgba(58,75,62,.10);
   box-shadow: 0 10px 0 rgba(47,48,39,.08), 0 18px 32px rgba(65,57,43,.09);
@@ -215,7 +226,7 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   text-align: center;
   transition: transform .16s ease, box-shadow .16s ease;
 }
@@ -228,6 +239,10 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
 .section-card.ms-card {
   background: linear-gradient(160deg, #FFFDF7 0%, #E3F1EA 100%);
   border-color: rgba(77,143,120,.35);
+}
+.section-card.gs-card {
+  background: linear-gradient(160deg, #FFFDF7 0%, #EFE6FB 55%, #FBF0D4 100%);
+  border-color: rgba(109,76,158,.38);
 }
 .section-avatars {
   display: flex;
@@ -244,23 +259,24 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
 .section-age {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   padding: 4px 14px;
   border-radius: 999px;
-  background: rgba(255,255,255,.85);
+  background: rgba(255,255,255,.88);
   color: var(--ink);
+  border: 1px solid rgba(38,54,47,.10);
 }
 .section-card h2 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+  font-size: clamp(1.42rem, 2.7vw, 1.9rem);
   line-height: 1.1;
   color: var(--ink);
 }
 .section-desc {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   line-height: 1.35;
   color: #4B5D53;
 }
@@ -268,14 +284,15 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
   margin-top: 4px;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.18rem;
+  font-size: 1.12rem;
   color: #FFFFFF;
-  padding: 11px 28px;
+  padding: 10px 26px;
   border-radius: 999px;
   box-shadow: 0 5px 0 rgba(38,54,47,.18);
 }
 .ps-card .section-cta { background: linear-gradient(145deg, #E47C43, #C95B26); }
 .ms-card .section-cta { background: linear-gradient(145deg, #4D8F78, #356D59); }
+.gs-card .section-cta { background: linear-gradient(145deg, #7C52B5, #56338A); }
 
 .tiles {
   flex: 1;
@@ -319,6 +336,8 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
 .t-shp { background: linear-gradient(145deg, #9A8AAC, #77688D); }
 .t-teal { background: linear-gradient(145deg, #70A79A, #4B887C); }
 .t-amb { background: linear-gradient(145deg, #E5A95C, #C88435); }
+.t-gs-purp { background: linear-gradient(145deg, #8B64C4, #633D9B); }
+.t-gs-gold { background: linear-gradient(145deg, #E6AD45, #C7831C); }
 .t-fr {
   background: linear-gradient(145deg, #EBCB77, #D6A94F);
   color: #453823;
@@ -394,6 +413,260 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
   transition: transform .12s;
 }
 .sound-trigger-btn:active { transform: translateY(2px); }
+
+/* --- STYLES SPÉCIFIQUES GRANDE SECTION --- */
+.gs-add-board {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #F4EFE4;
+  border: 2px solid #E3D7C1;
+  border-radius: 22px;
+  padding: 12px 18px;
+}
+.gs-add-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 240px;
+  background: #FFFEFA;
+  border: 2px solid rgba(109,76,158,.24);
+  border-radius: 18px;
+  padding: 8px 12px;
+  min-height: 66px;
+}
+.gs-add-group svg {
+  width: clamp(34px, 5vw, 46px);
+  height: clamp(34px, 5vw, 46px);
+}
+.gs-math-op {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  color: #6D4C9E;
+  line-height: 1;
+  padding: 0 4px;
+}
+.gs-math-mystery {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #FEF3C7;
+  border: 3px dashed #D97706;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.85rem;
+  color: #D97706;
+}
+
+.gs-word-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 32px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #FFFDF8, #F4ECFF);
+  border: 3px solid #7C52B5;
+  box-shadow: 0 6px 0 rgba(86,51,138,.16);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 5.5vw, 3.2rem);
+  letter-spacing: 0.1em;
+  color: #3D2266;
+}
+
+.gs-syll-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.gs-syll-word-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: #FFFEFA;
+  border: 2px solid #E2D6EE;
+  border-radius: 20px;
+  padding: 10px 20px;
+}
+.gs-syll-word-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+  letter-spacing: 0.08em;
+  color: #4D2F7A;
+}
+
+.gs-num-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #EFE9DC;
+  border: 2px solid #DFD4BF;
+  border-radius: 22px;
+  padding: 10px 14px;
+}
+.gs-num-cell {
+  width: clamp(50px, 8vw, 66px);
+  height: clamp(50px, 8vw, 66px);
+  border-radius: 16px;
+  background: #FFFEFA;
+  border: 2px solid #CBD5E1;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  color: var(--ink);
+  box-shadow: 0 4px 0 rgba(38,54,47,.08);
+}
+.gs-num-cell.target-num {
+  background: #EDE9FE;
+  border-color: #7C3AED;
+  color: #5B21B6;
+}
+.gs-num-cell.mystery-num {
+  background: #FEF3C7;
+  border: 3px dashed #D97706;
+  color: #D97706;
+}
+
+.gs-ten-frame {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  background: #8B5A2B;
+  padding: 10px;
+  border-radius: 20px;
+  border: 3px solid #5C3A1B;
+  box-shadow: 0 7px 0 rgba(62,39,18,.22);
+  width: min(100%, 370px);
+}
+.gs-ten-slot {
+  aspect-ratio: 1;
+  background: #FDF7EC;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.15);
+}
+.gs-token {
+  width: 74%;
+  height: 74%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #FF8A65, #E4572E);
+  border: 2px solid #9A2C13;
+  box-shadow: 0 3px 4px rgba(0,0,0,.22);
+}
+.gs-token-empty {
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  border: 2px dashed #CBD5E1;
+}
+
+.gs-syll-card {
+  gap: 10px;
+}
+.gs-syll-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 5vw, 3rem);
+  color: #5B3494;
+  line-height: 1;
+}
+.gs-syll-arcs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.gs-syll-arcs svg {
+  width: clamp(32px, 5vw, 44px) !important;
+  height: clamp(22px, 3.5vw, 30px) !important;
+}
+
+/* --- RAIL PHYSIQUE TRACÉ DES LETTRES (GRANDE SECTION) --- */
+.trace-board-wrap {
+  flex: 1;
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(145deg, #FFFEFA, #F3ECFA);
+  border: 2px solid rgba(109, 76, 158, 0.25);
+  border-radius: 28px;
+  padding: 12px 16px;
+  box-shadow: 0 8px 24px rgba(65, 57, 43, 0.08);
+}
+.trace-rail-box {
+  position: relative;
+  width: min(100%, 360px);
+  aspect-ratio: 1 / 1;
+  max-height: 340px;
+  background: #FFFEFA;
+  border: 5px solid #8B64C4;
+  border-radius: 28px;
+  box-shadow: inset 0 4px 12px rgba(38, 54, 47, 0.08), 0 8px 0 rgba(99, 61, 155, 0.18);
+  overflow: hidden;
+  touch-action: none;
+}
+.trace-rail-box canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+.trace-rail-box canvas:active {
+  cursor: grabbing;
+}
+.trace-stroke-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.trace-stroke-pill {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: #E5E7EB;
+  color: #6B7280;
+  border: 2px solid #CBD5E1;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.trace-stroke-pill.active {
+  background: #FEF3C7;
+  color: #B45309;
+  border-color: #F59E0B;
+  transform: scale(1.14);
+}
+.trace-stroke-pill.done {
+  background: #10B981;
+  color: #FFFFFF;
+  border-color: #047857;
+}
+.trace-rail-box.ok { animation: hop 0.65s ease; outline: 5px solid #10B981; outline-offset: 3px; }
 
 .seq-strip {
   display: flex;
@@ -557,6 +830,11 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
 .big.alt { background: #5D91A0; }
 .big:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(48,75,48,.18); }
 
+@media (max-width: 960px) {
+  .section-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .section-badge-img { width: 132px; height: 132px; }
+}
+
 @media (max-width: 760px) {
   .app { width: min(100% - 20px, 600px); padding: 10px 0 16px; gap: 10px; }
   .bar { min-height: 54px; padding: 6px 10px; border-radius: 18px; }
@@ -567,6 +845,7 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
   .progress-label { font-size: .88rem; }
   .section-grid { grid-template-columns: 1fr; gap: 14px; }
   .section-card { padding: 18px 16px; border-radius: 24px; }
+  .section-badge-img { width: 140px; height: 140px; }
   .section-avatars img { width: 66px; height: 84px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(120px, 1fr)); gap: 10px; }
   .tile { min-height: 120px; padding: 12px 8px; border-radius: 20px; }
@@ -584,6 +863,9 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
   .ans.char img { width: 78px; height: 98px; }
   .finish .kids img { width: 74px; height: 96px; }
   .finish .row svg { width: 28px; height: 28px; }
+  .gs-add-board { padding: 8px 10px; gap: 8px; }
+  .gs-add-group { padding: 6px 8px; min-height: 52px; }
+  .gs-ten-frame { gap: 6px; padding: 8px; width: min(100%, 310px); }
 }
 
 .splash-screen {
@@ -685,22 +967,8 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
       id: 'yao_djembe',
       name: 'Yao',
       initial: 'Y',
-      img: IMAGES_BASE_PATH + 'Gemini_Generated_Image_vjii7svjii7svjii (1).png',
+      img: IMAGES_BASE_PATH + 'Gemini_Generated_Image_vjii7svjii7svjii.png',
       clue: 'une tenue jaune avec un djembé'
-    },
-    {
-      id: 'aya_rouge',
-      name: 'Aya',
-      initial: 'A',
-      img: IMAGES_BASE_PATH + 'Gemini_Generated_Image_1p1jo01p1jo01p1j (1).png',
-      clue: 'une robe rouge et jaune avec un panier'
-    },
-    {
-      id: 'yao_ballon',
-      name: 'Yao',
-      initial: 'Y',
-      img: IMAGES_BASE_PATH + 'Gemini_Generated_Image_qafqt5qafqt5qafq (4).png',
-      clue: 'une tenue bleue et orange avec un ballon'
     }
   ];
 
@@ -718,9 +986,46 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
 
   function defaultSpeakerForMode(m) {
     if (m === 'ms_compter' || m === 'ms_suites' || m === 'ms_animaux') return 'yao';
-    // Les consignes de « 1, 2, Beaucoup » sont enregistrées sous les clés audio d’Aya.
+    if (m === 'gs_additions' || m === 'gs_nombres' || m === 'gs_complements') return 'yao';
     if (m === 'ps_quantites') return 'aya';
     return 'aya';
+  }
+
+  // --- BADGE GRANDE SECTION (5-6 ANS) ---
+  function gsBadgeSvg() {
+    return '<svg class="section-badge-img" width="164" height="164" viewBox="0 0 180 180" preserveAspectRatio="xMidYMid meet" aria-label="Grande Section">' +
+      '<defs>' +
+        '<radialGradient id="gsBgGrad" cx="35%" cy="28%" r="72%">' +
+          '<stop offset="0%" stop-color="#FFFDF7"/>' +
+          '<stop offset="58%" stop-color="#EFE4FF"/>' +
+          '<stop offset="100%" stop-color="#D7BFF7"/>' +
+        '</radialGradient>' +
+        '<linearGradient id="gsRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+          '<stop offset="0%" stop-color="#F59E0B"/>' +
+          '<stop offset="50%" stop-color="#7C52B5"/>' +
+          '<stop offset="100%" stop-color="#D97706"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="gsRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">' +
+          '<stop offset="0%" stop-color="#6D4C9E"/>' +
+          '<stop offset="50%" stop-color="#8B5CF6"/>' +
+          '<stop offset="100%" stop-color="#5B3494"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<circle cx="90" cy="90" r="84" fill="url(#gsBgGrad)" stroke="url(#gsRingGrad)" stroke-width="7"/>' +
+      '<circle cx="90" cy="90" r="74" fill="none" stroke="#F4C45B" stroke-width="2" stroke-dasharray="6 5"/>' +
+      // Couronne / Étoiles dorées en haut
+      '<polygon points="90,18 94,28 105,28 96,35 99,45 90,39 81,45 84,35 75,28 86,28" fill="#FBBF24" stroke="#B45309" stroke-width="1.5"/>' +
+      '<polygon points="56,30 58.5,36 65,36 60,40 62,46 56,42.5 50,46 52,40 47,36 53.5,36" fill="#F59E0B"/>' +
+      '<polygon points="124,30 126.5,36 133,36 128,40 130,46 124,42.5 118,46 120,40 115,36 121.5,36" fill="#F59E0B"/>' +
+      // Livre ouvert + chiffres & lettres
+      '<path d="M44 68 Q67 60 90 70 Q113 60 136 68 L136 112 Q113 103 90 114 Q67 103 44 112 Z" fill="#FFFEFA" stroke="#6D4C9E" stroke-width="3" stroke-linejoin="round"/>' +
+      '<line x1="90" y1="70" x2="90" y2="114" stroke="#6D4C9E" stroke-width="2.5"/>' +
+      '<text x="67" y="95" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="22" fill="#E47C43">A B</text>' +
+      '<text x="113" y="95" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="22" fill="#4D8F78">1+2</text>' +
+      // Ruban inférieur GS 5-6 ans
+      '<rect x="26" y="122" width="128" height="30" rx="15" fill="url(#gsRibbonGrad)" stroke="#FCD34D" stroke-width="2.5"/>' +
+      '<text x="90" y="142" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="16.5" fill="#FFFBEB">GS • 5 - 6 ans</text>' +
+    '</svg>';
   }
 
   // --- 10 ANIMAUX AVEC LES NOMS EXACTS FOURNIS ---
@@ -829,25 +1134,19 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
     if (id === 'coq') {
       return '<svg class="' + c + '" width="80" height="64"' + vb + '>' +
         '<ellipse cx="42" cy="58" rx="21" ry="3.5" fill="rgba(45,44,35,.15)"/>' +
-        // Panache de queue multicolore et détaillé
         '<path d="M51 34 C65 13 74 22 62 38" fill="none" stroke="#065F46" stroke-width="5" stroke-linecap="round"/>' +
         '<path d="M53 36 C69 18 76 31 61 43" fill="none" stroke="#10B981" stroke-width="4.5" stroke-linecap="round"/>' +
         '<path d="M53 39 C68 27 72 41 58 46" fill="none" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>' +
         '<path d="M52 42 C64 36 66 47 54 48" fill="none" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>' +
-        // Pattes et ergots
         '<path d="M36 45 L34 55 M29 56 L38 56 M34 51 L38 50" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
         '<path d="M46 45 L48 55 M44 56 L53 56 M48 51 L52 50" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-        // Corps et camail doré
         '<path d="M24 26 C22 38 30 48 44 47 C54 46 57 38 53 31 C47 28 38 26 32 23 Z" fill="#DC2626" stroke="#991B1B" stroke-width="1.5"/>' +
         '<path d="M23 24 C22 31 27 36 33 34 L31 37 L35 36 L34 39 L38 36 C37 30 33 25 29 22 Z" fill="#F59E0B"/>' +
-        // Aile en plumes superposées
         '<path d="M35 34 C43 31 51 35 50 42 C44 45 36 42 35 34 Z" fill="#B91C1C" stroke="#7F1D1D" stroke-width="1.3"/>' +
         '<path d="M38 37 Q44 36 48 40 M39 40 Q44 39 47 42" fill="none" stroke="#FCA5A5" stroke-width="1.3" stroke-linecap="round"/>' +
-        // Tête, crête dentelée et barbillon
         '<circle cx="27" cy="20" r="7.5" fill="#EF4444" stroke="#991B1B" stroke-width="1.4"/>' +
         '<path d="M22 14 C21 9 25 8 26 12 C27 7 31 7 31 12 C33 8 36 10 34 15 Z" fill="#DC2626" stroke="#991B1B" stroke-width="1.1" stroke-linejoin="round"/>' +
         '<path d="M22 25 C20 29 23 32 25 29 C26 31 28 29 27 26 Z" fill="#DC2626"/>' +
-        // Bec bicolore et œil vif
         '<polygon points="20,19 12,21.5 20,23" fill="#FBBF24"/>' +
         '<polygon points="20,22.5 14,23.5 20,25" fill="#D97706"/>' +
         '<circle cx="25.5" cy="18.8" r="2.1" fill="#FFFFFF"/>' +
@@ -1061,17 +1360,6 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
     animalSoundTimer = setTimeout(triggerCry, 3500);
   }
 
-  function scheduleAnimalSoundAfter1Sec(animal) {
-    clearAnimalSoundTimer();
-    if (!animal) return;
-    animalSoundTimer = setTimeout(function () {
-      animalSoundTimer = null;
-      if (!locked && q && q.animalSoundObj && q.animalSoundObj.id === animal.id && !isPlayingVideoOverlay) {
-        playAnimalCryNow(animal);
-      }
-    }, 1000);
-  }
-
   // --- DONNÉES PETITE SECTION ---
   var PS_OBJECTS = [
     { id: 'mangue', prompt: 'Montre la mangue !' },
@@ -1184,10 +1472,363 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
     'mangue', 'banane', 'ananas', 'cacao', 'panier', 'calebasse', 'poisson', 'fleur', 'papillon', 'arbre'
   ];
 
+  // --- DONNÉES GRANDE SECTION (5-6 ANS) ---
+  var GS_ADD_ITEMS = [
+    { id: 'mangue', plur: 'mangues' },
+    { id: 'banane', plur: 'bananes' },
+    { id: 'poisson', plur: 'poissons' },
+    { id: 'fleur', plur: 'fleurs' },
+    { id: 'ballon', plur: 'ballons' },
+    { id: 'ananas', plur: 'ananas' }
+  ];
+
+  var GS_READING_WORDS = [
+    { id: 'mangue', word: 'MANGUE', kind: 'item' },
+    { id: 'banane', word: 'BANANE', kind: 'item' },
+    { id: 'ananas', word: 'ANANAS', kind: 'item' },
+    { id: 'soleil', word: 'SOLEIL', kind: 'item' },
+    { id: 'panier', word: 'PANIER', kind: 'item' },
+    { id: 'poisson', word: 'POISSON', kind: 'item' },
+    { id: 'fleur', word: 'FLEUR', kind: 'item' },
+    { id: 'ballon', word: 'BALLON', kind: 'item' },
+    { id: 'arbre', word: 'ARBRE', kind: 'item' },
+    { id: 'chat', word: 'CHAT', kind: 'animal' },
+    { id: 'chien', word: 'CHIEN', kind: 'animal' },
+    { id: 'vache', word: 'VACHE', kind: 'animal' }
+  ];
+
+  var GS_INTRUS_GROUPS = [
+    {
+      id: 'fruits_vs_poisson',
+      same: [{ kind: 'item', id: 'mangue' }, { kind: 'item', id: 'banane' }],
+      odd: { kind: 'item', id: 'poisson' }
+    },
+    {
+      id: 'animaux_vs_ballon',
+      same: [{ kind: 'animal', id: 'chien' }, { kind: 'animal', id: 'chat' }],
+      odd: { kind: 'item', id: 'ballon' }
+    },
+    {
+      id: 'ronds_vs_carre',
+      same: [
+        { kind: 'shape', shape: 'cercle', color: '#E47C43' },
+        { kind: 'shape', shape: 'cercle', color: '#4D8F78' }
+      ],
+      odd: { kind: 'shape', shape: 'carre', color: '#2563EB' }
+    },
+    {
+      id: 'nature_vs_djembe',
+      same: [{ kind: 'item', id: 'fleur' }, { kind: 'item', id: 'arbre' }],
+      odd: { kind: 'item', id: 'djembe' }
+    },
+    {
+      id: 'oiseaux_vs_vache',
+      same: [{ kind: 'animal', id: 'coq' }, { kind: 'animal', id: 'canard' }],
+      odd: { kind: 'animal', id: 'vache' }
+    },
+    {
+      id: 'etoiles_vs_triangle',
+      same: [
+        { kind: 'shape', shape: 'etoile', color: '#FACC15' },
+        { kind: 'shape', shape: 'etoile', color: '#EC4899' }
+      ],
+      odd: { kind: 'shape', shape: 'triangle', color: '#7C52B5' }
+    }
+  ];
+
+  var GS_TRACE_LETTERS = [
+    {
+      letter: 'A',
+      prompt: 'Trace la lettre A, comme dans Adjoua !',
+      audioFile: 'lettreA.mp3',
+      strokes: [
+        { type: 'polyline', points: [[170, 58], [84, 282]] },
+        { type: 'polyline', points: [[170, 58], [256, 282]] },
+        { type: 'polyline', points: [[112, 202], [228, 202]] }
+      ]
+    },
+    {
+      letter: 'B',
+      prompt: 'Trace la lettre B, comme dans Bintou !',
+      audioFile: 'lettreB.mp3',
+      strokes: [
+        { type: 'polyline', points: [[104, 62], [104, 278]] },
+        {
+          type: 'beziers',
+          curves: [
+            [[104, 62], [232, 54], [232, 168], [104, 168]],
+            [[104, 168], [244, 168], [244, 284], [104, 278]]
+          ]
+        }
+      ]
+    },
+    {
+      letter: 'C',
+      prompt: 'Trace la lettre C, comme dans Cacao !',
+      audioFile: 'lettreC.mp3',
+      strokes: [
+        { type: 'arc', cx: 185, cy: 170, rx: 102, ry: 112, a0: -0.62, a1: -Math.PI * 2 + 0.62 }
+      ]
+    },
+    {
+      letter: 'D',
+      prompt: 'Trace la lettre D, comme dans Djembé !',
+      audioFile: 'lettreD.mp3',
+      strokes: [
+        { type: 'polyline', points: [[104, 62], [104, 278]] },
+        {
+          type: 'beziers',
+          curves: [
+            [[104, 62], [268, 56], [268, 284], [104, 278]]
+          ]
+        }
+      ]
+    },
+    {
+      letter: 'E',
+      prompt: 'Trace la lettre E, comme dans Élève !',
+      audioFile: 'lettreE.mp3',
+      strokes: [
+        { type: 'polyline', points: [[108, 62], [108, 278]] },
+        { type: 'polyline', points: [[108, 62], [238, 62]] },
+        { type: 'polyline', points: [[108, 168], [216, 168]] },
+        { type: 'polyline', points: [[108, 278], [242, 278]] }
+      ]
+    },
+    {
+      letter: 'F',
+      prompt: 'Trace la lettre F, comme dans Fatou !',
+      audioFile: 'lettreF.mp3',
+      strokes: [
+        { type: 'polyline', points: [[108, 62], [108, 278]] },
+        { type: 'polyline', points: [[108, 62], [240, 62]] },
+        { type: 'polyline', points: [[108, 168], [216, 168]] }
+      ]
+    },
+    {
+      letter: 'G',
+      prompt: 'Trace la lettre G, comme dans Griot !',
+      audioFile: 'lettreG.mp3',
+      strokes: [
+        { type: 'arc', cx: 180, cy: 170, rx: 98, ry: 110, a0: -0.58, a1: -Math.PI * 2 + 0.15 },
+        { type: 'polyline', points: [[268, 185], [186, 185]] }
+      ]
+    },
+    {
+      letter: 'H',
+      prompt: 'Trace la lettre H, comme dans Harmattan !',
+      audioFile: 'lettreH.mp3',
+      strokes: [
+        { type: 'polyline', points: [[102, 62], [102, 278]] },
+        { type: 'polyline', points: [[238, 62], [238, 278]] },
+        { type: 'polyline', points: [[102, 168], [238, 168]] }
+      ]
+    },
+    {
+      letter: 'I',
+      prompt: 'Trace la lettre I, comme dans Igname !',
+      audioFile: 'lettreI.mp3',
+      strokes: [
+        { type: 'polyline', points: [[170, 62], [170, 278]] },
+        { type: 'polyline', points: [[118, 62], [222, 62]] },
+        { type: 'polyline', points: [[118, 278], [222, 278]] }
+      ]
+    },
+    {
+      letter: 'J',
+      prompt: 'Trace la lettre J, comme dans Jardin !',
+      audioFile: 'lettreJ.mp3',
+      strokes: [
+        {
+          type: 'beziers',
+          curves: [
+            [[212, 62], [212, 160], [212, 204], [212, 224]],
+            [[212, 224], [212, 286], [108, 288], [98, 226]]
+          ]
+        },
+        { type: 'polyline', points: [[154, 62], [254, 62]] }
+      ]
+    },
+    {
+      letter: 'K',
+      prompt: 'Trace la lettre K, comme dans Koffi !',
+      audioFile: 'lettreK.mp3',
+      strokes: [
+        { type: 'polyline', points: [[106, 62], [106, 278]] },
+        { type: 'polyline', points: [[238, 62], [112, 174]] },
+        { type: 'polyline', points: [[138, 152], [244, 278]] }
+      ]
+    },
+    {
+      letter: 'L',
+      prompt: 'Trace la lettre L, comme dans Lamine !',
+      audioFile: 'lettreL.mp3',
+      strokes: [
+        { type: 'polyline', points: [[112, 62], [112, 272], [246, 272]] }
+      ]
+    },
+    {
+      letter: 'M',
+      prompt: 'Trace la lettre M, comme dans Moussa !',
+      audioFile: 'lettreM.mp3',
+      strokes: [
+        { type: 'polyline', points: [[82, 278], [82, 62]] },
+        { type: 'polyline', points: [[82, 62], [170, 192]] },
+        { type: 'polyline', points: [[170, 192], [258, 62]] },
+        { type: 'polyline', points: [[258, 62], [258, 278]] }
+      ]
+    },
+    {
+      letter: 'N',
+      prompt: 'Trace la lettre N, comme dans Nana !',
+      audioFile: 'lettreN.mp3',
+      strokes: [
+        { type: 'polyline', points: [[96, 278], [96, 62]] },
+        { type: 'polyline', points: [[96, 62], [244, 278]] },
+        { type: 'polyline', points: [[244, 278], [244, 62]] }
+      ]
+    },
+    {
+      letter: 'O',
+      prompt: 'Trace la lettre O, comme dans Ousmane !',
+      audioFile: 'lettreO.mp3',
+      strokes: [
+        { type: 'arc', cx: 170, cy: 170, rx: 98, ry: 112, a0: -Math.PI / 2, a1: -Math.PI * 2.5 }
+      ]
+    },
+    {
+      letter: 'P',
+      prompt: 'Trace la lettre P, comme dans Pagne !',
+      audioFile: 'lettreP.mp3',
+      strokes: [
+        { type: 'polyline', points: [[108, 62], [108, 278]] },
+        {
+          type: 'beziers',
+          curves: [
+            [[108, 62], [252, 56], [252, 182], [108, 178]]
+          ]
+        }
+      ]
+    },
+    {
+      letter: 'Q',
+      prompt: 'Trace la lettre Q, comme dans Quatre !',
+      audioFile: 'lettreQ.mp3',
+      strokes: [
+        { type: 'arc', cx: 168, cy: 166, rx: 94, ry: 106, a0: -Math.PI / 2, a1: -Math.PI * 2.5 },
+        { type: 'polyline', points: [[192, 214], [258, 282]] }
+      ]
+    },
+    {
+      letter: 'R',
+      prompt: 'Trace la lettre R, comme dans Riz !',
+      audioFile: 'lettreR.mp3',
+      strokes: [
+        { type: 'polyline', points: [[106, 62], [106, 278]] },
+        {
+          type: 'beziers',
+          curves: [
+            [[106, 62], [246, 56], [246, 176], [106, 174]]
+          ]
+        },
+        { type: 'polyline', points: [[164, 174], [246, 278]] }
+      ]
+    },
+    {
+      letter: 'S',
+      prompt: 'Trace la lettre S, comme dans Sékou !',
+      audioFile: 'lettreS.mp3',
+      strokes: [
+        {
+          type: 'beziers',
+          curves: [
+            [[245, 92], [215, 42], [95, 56], [105, 122]],
+            [[105, 122], [115, 175], [245, 165], [242, 232]],
+            [[242, 232], [238, 294], [118, 298], [92, 246]]
+          ]
+        }
+      ]
+    },
+    {
+      letter: 'T',
+      prompt: 'Trace la lettre T, comme dans Tam-tam !',
+      audioFile: 'lettreT.mp3',
+      strokes: [
+        { type: 'polyline', points: [[86, 64], [254, 64]] },
+        { type: 'polyline', points: [[170, 64], [170, 278]] }
+      ]
+    },
+    {
+      letter: 'U',
+      prompt: 'Trace la lettre U, comme dans Usine !',
+      audioFile: 'lettreU.mp3',
+      strokes: [
+        {
+          type: 'beziers',
+          curves: [
+            [[100, 62], [100, 148], [100, 182], [100, 204]],
+            [[100, 204], [100, 296], [240, 296], [240, 204]],
+            [[240, 204], [240, 182], [240, 148], [240, 62]]
+          ]
+        }
+      ]
+    },
+    {
+      letter: 'V',
+      prompt: 'Trace la lettre V, comme dans Vélo !',
+      audioFile: 'lettreV.mp3',
+      strokes: [
+        { type: 'polyline', points: [[86, 62], [170, 278]] },
+        { type: 'polyline', points: [[170, 278], [254, 62]] }
+      ]
+    },
+    {
+      letter: 'W',
+      prompt: 'Trace la lettre W, comme dans Wax !',
+      audioFile: 'lettreW.mp3',
+      strokes: [
+        { type: 'polyline', points: [[64, 62], [116, 278]] },
+        { type: 'polyline', points: [[116, 278], [170, 148]] },
+        { type: 'polyline', points: [[170, 148], [224, 278]] },
+        { type: 'polyline', points: [[224, 278], [276, 62]] }
+      ]
+    },
+    {
+      letter: 'X',
+      prompt: 'Trace la lettre X, comme dans Xylophone !',
+      audioFile: 'lettreX.mp3',
+      strokes: [
+        { type: 'polyline', points: [[92, 62], [248, 278]] },
+        { type: 'polyline', points: [[248, 62], [92, 278]] }
+      ]
+    },
+    {
+      letter: 'Y',
+      prompt: 'Trace la lettre Y, comme dans Yao !',
+      audioFile: 'lettreY.mp3',
+      strokes: [
+        { type: 'polyline', points: [[90, 62], [170, 174]] },
+        { type: 'polyline', points: [[250, 62], [170, 174]] },
+        { type: 'polyline', points: [[170, 174], [170, 278]] }
+      ]
+    },
+    {
+      letter: 'Z',
+      prompt: 'Trace la lettre Z, comme dans Zèbre !',
+      audioFile: 'lettreZ.mp3',
+      strokes: [
+        { type: 'polyline', points: [[92, 64], [248, 64], [92, 276], [248, 276]] }
+      ]
+    }
+  ];
+
   var PRAISE_CI = ['Bravo !', 'Super !', 'Bien joué !', 'Magnifique !'];
 
   function totalRoundsForSection() {
-    return selectedSection === 'ps' ? 10 : 20;
+    if (mode === 'gs_trace') return 10;
+    if (selectedSection === 'ps') return 10;
+    if (selectedSection === 'gs') return 30;
+    return 20;
   }
 
   var STAR = '<svg width="32" height="32" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><polygon fill="#FFC83D" stroke="#E5A400" stroke-width="4" stroke-linejoin="round" points="50,6 62,38 96,38 68,58 79,92 50,71 21,92 32,58 4,38 38,38"/></svg>';
@@ -1199,7 +1840,6 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
   var musicStarted = false;
   var stepIndex = 0;
 
-  // Tous les fichiers vocaux (PS et MS) sont placés directement à la racine de audio/ (sans sous-dossier ps/ ou ms/)
   var AUDIO_BASE_PATH = 'audio/';
 
   var AUDIO_TRACKS = {
@@ -1417,7 +2057,6 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
     'yao_r': { file: "R.mp3", text: "R" },
     'yao_s': { file: "S.mp3", text: "S" },
     'yao_y': { file: "Y.mp3", text: "Y" },
-    // Fichiers PS directement à la racine de audio/ (sans sous-dossier ps/)
     'aya_montre_le_soleil': { file: "Montre le soleil.mp3", text: "Montre le soleil !" },
     'aya_montre_le_panier': { file: "Montre le panier.mp3", text: "Montre le panier !" },
     'aya_montre_le_papillon': { file: "Montre le papillon.mp3", text: "Montre le papillon !" },
@@ -1473,9 +2112,22 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
     'aya_touche_la_plus_petite_case': { file: "Touche la plus petite case.mp3", text: "Touche la plus petite case !" },
     'aya_touche_la_plus_grande_case': { file: "Touche la plus grande case.mp3", text: "Touche la plus grande case !" },
     'aya_touche_le_plus_grand_ballon': { file: "Touche le plus grand ballon.mp3", text: "Touche le plus grand ballon !" },
-    // Consigne unifiée des bruits d'animaux
     'aya_quel_animal_fait_ce_bruit': { file: "Quel animal fait ce bruit.mp3", text: "Quel animal fait ce bruit ?" },
-    'yao_quel_animal_fait_ce_bruit': { file: "Quel animal fait ce bruit.mp3", text: "Quel animal fait ce bruit ?" }
+    'yao_quel_animal_fait_ce_bruit': { file: "Quel animal fait ce bruit.mp3", text: "Quel animal fait ce bruit ?" },
+    'aya_trouve_l_intru': { file: "trouve l'intru.mp3", text: "Trouve l'intru" },
+    'yao_trouve_l_intru': { file: "trouve l'intru.mp3", text: "Trouve l'intru" },
+    'aya_trouve_l_intrus': { file: "trouve l'intru.mp3", text: "Trouve l'intru" },
+    'yao_trouve_l_intrus': { file: "trouve l'intru.mp3", text: "Trouve l'intru" },
+    'yao_combien_manque_t_il_de_jetons_pour_faire_10': { file: "Combien manque de jeton pour faire 10.mp3", text: "Combien manque-t-il de jetons pour faire 10 ?" },
+    'aya_combien_manque_t_il_de_jetons_pour_faire_10': { file: "Combien manque de jeton pour faire 10.mp3", text: "Combien manque-t-il de jetons pour faire 10 ?" },
+    'yao_quel_nombre_est_juste_avant_le_nombre_en_bleu': { file: "Quel nombre est juste avant le nombre en bleu.mp3", text: "Quel nombre est juste avant le nombre en bleu" },
+    'aya_quel_nombre_est_juste_avant_le_nombre_en_bleu': { file: "Quel nombre est juste avant le nombre en bleu.mp3", text: "Quel nombre est juste avant le nombre en bleu" },
+    'yao_quel_nombre_est_juste_apres_le_nombre_en_bleu': { file: "Quel nombre est juste apres le nombre en bleu.mp3", text: "Quel nombre est juste apres le nombre en bleu?" },
+    'aya_quel_nombre_est_juste_apres_le_nombre_en_bleu': { file: "Quel nombre est juste apres le nombre en bleu.mp3", text: "Quel nombre est juste apres le nombre en bleu?" },
+    'yao_quel_est_le_resultat_de_ce_calcul': { file: "Quel est le resultat de ce calcul.mp3", text: "Quel est le resultat de ce calcul?" },
+    'aya_quel_est_le_resultat_de_ce_calcul': { file: "Quel est le resultat de ce calcul.mp3", text: "Quel est le resultat de ce calcul?" },
+    'aya_lis_le_mot_et_touche_l_image_correspondante': { file: "Lis le mot et touche l'image correspondante.mp3", text: "Lis le mot et touche l'image correspondante" },
+    'yao_lis_le_mot_et_touche_l_image_correspondante': { file: "Lis le mot et touche l'image correspondante.mp3", text: "Lis le mot et touche l'image correspondante" }
   };
 
   function slugifyAudioKey(text) {
@@ -1503,20 +2155,32 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
 
   var activeVoiceAudio = null;
 
-  function speakFallback(text) {
-    if (!sound || !text || isPlayingVideoOverlay) return;
-    if (!('speechSynthesis' in window)) { console.warn('[Aya et Yao] Synthèse vocale indisponible pour :', text); return; }
+  function speakFallback(text, onEnded) {
+    if (!sound || !text || isPlayingVideoOverlay) {
+      if (typeof onEnded === 'function') onEnded();
+      return;
+    }
+    if (!('speechSynthesis' in window)) {
+      if (typeof onEnded === 'function') setTimeout(onEnded, 600);
+      return;
+    }
     try {
-      var u = new SpeechSynthesisUtterance(text);
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text));
       u.lang = 'fr-FR';
       u.rate = 0.92;
-      u.pitch = 1.08;
+      if (typeof onEnded === 'function') {
+        u.onend = onEnded;
+        u.onerror = onEnded;
+      }
       window.speechSynthesis.speak(u);
-    } catch (e) { console.warn('[Aya et Yao] Échec de la synthèse vocale :', e); }
+    } catch (e) {
+      if (typeof onEnded === 'function') onEnded();
+    }
   }
 
   function playLineVoice(speaker, text, onEnded) {
-    if (!sound || !text || isPlayingVideoOverlay) {
+    if (!sound || isPlayingVideoOverlay) {
       if (typeof onEnded === 'function') onEnded();
       return;
     }
@@ -1529,8 +2193,7 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
       var key = audioKeyForLine(speaker, text);
       var entry = AUDIO_TRACKS[key];
       if (!entry || !entry.file) {
-        speakFallback((entry && entry.text) || text);
-        if (typeof onEnded === 'function') setTimeout(onEnded, 900);
+        speakFallback((entry && entry.text) || text, onEnded);
         return;
       }
       var encodedPath = entry.file.split('/').map(encodeURIComponent).join('/');
@@ -1539,20 +2202,14 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
       if (typeof onEnded === 'function') {
         aud.addEventListener('ended', onEnded, { once: true });
       }
-      aud.addEventListener('error', function (e) {
-        console.warn('[Aya et Yao] Fichier audio introuvable ou illisible :', AUDIO_BASE_PATH + encodedPath, e);
-        speakFallback(entry.text || text);
-        if (typeof onEnded === 'function') setTimeout(onEnded, 900);
+      aud.addEventListener('error', function () {
+        speakFallback(entry.text || text, onEnded);
       }, { once: true });
-      aud.play().catch(function (e) {
-        console.warn('[Aya et Yao] Lecture MP3 refusée :', AUDIO_BASE_PATH + encodedPath, e);
-        speakFallback(entry.text || text);
-        if (typeof onEnded === 'function') setTimeout(onEnded, 900);
+      aud.play().catch(function () {
+        speakFallback(entry.text || text, onEnded);
       });
     } catch (e) {
-      console.warn('[Aya et Yao] Erreur pendant le lancement audio :', e);
-      speakFallback(text);
-      if (typeof onEnded === 'function') setTimeout(onEnded, 900);
+      speakFallback(text, onEnded);
     }
   }
 
@@ -1735,6 +2392,18 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
       gain.connect(ctx.destination);
       osc.start(now);
       osc.stop(now + 0.12);
+    } catch (e) {}
+  }
+
+  function playClapSequence(count) {
+    if (!sound) return;
+    try {
+      var ctx = getAudio();
+      if (!ctx) return;
+      for (var k = 0; k < count; k++) {
+        var now = ctx.currentTime + k * 0.28;
+        playDjembeTap(ctx, now, false, 0.16);
+      }
     } catch (e) {}
   }
 
@@ -1938,15 +2607,18 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
   var ICON_MUS_ON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#26362F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" fill="#FFC83D"/><circle cx="18" cy="16" r="3" fill="#FF6B5B"/></svg>';
   var ICON_MUS_OFF = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#26362F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" opacity=".4"/><circle cx="6" cy="18" r="3" opacity=".4"/><circle cx="18" cy="16" r="3" opacity=".4"/><line x1="3" y1="3" x2="21" y2="21" stroke="#E53935" stroke-width="2.8"/></svg>';
 
-  var starsBySection = { ps: 0, ms: 0 };
+  var starsBySection = { ps: 0, ms: 0, gs: 0 };
   var mode = null, round = 0, q = null, locked = false, timer = null;
   try {
     starsBySection.ms = parseInt(localStorage.getItem('aya-yao-stars') || '0', 10) || 0;
     starsBySection.ps = parseInt(localStorage.getItem('aya-yao-ps-stars') || '0', 10) || 0;
+    starsBySection.gs = parseInt(localStorage.getItem('aya-yao-gs-stars') || '0', 10) || 0;
   } catch (e) {}
 
   function getStars() {
-    return selectedSection ? (starsBySection[selectedSection] || 0) : (starsBySection.ps + starsBySection.ms);
+    return selectedSection
+      ? (starsBySection[selectedSection] || 0)
+      : (starsBySection.ps + starsBySection.ms + starsBySection.gs);
   }
 
   function addStar() {
@@ -1954,6 +2626,7 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
     starsBySection[selectedSection] = (starsBySection[selectedSection] || 0) + 1;
     try {
       if (selectedSection === 'ps') localStorage.setItem('aya-yao-ps-stars', String(starsBySection.ps));
+      else if (selectedSection === 'gs') localStorage.setItem('aya-yao-gs-stars', String(starsBySection.gs));
       else localStorage.setItem('aya-yao-stars', String(starsBySection.ms));
     } catch (e) {}
   }
@@ -2052,20 +2725,14 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
             '<stop offset="100%" stop-color="#582B0E"/>' +
           '</linearGradient>' +
         '</defs>' +
-        // Ombre au sol
         '<ellipse cx="32" cy="58" rx="14" ry="3" fill="rgba(45,44,35,.16)"/>' +
-        // Fût sculpté du tambour (coupe + pied évasé)
         '<path d="M16 14 C16 25 22 31 27 35 L25 55 C25 57 39 57 39 55 L37 35 C42 31 48 25 48 14 Z" fill="url(#djembeWood)" stroke="#4A220A" stroke-width="1.8" stroke-linejoin="round"/>' +
-        // Motifs sculptés sur le pied
         '<path d="M26 42 H38 M25.5 48 H38.5" stroke="#4A220A" stroke-width="1.6"/>' +
         '<path d="M27 45 L30 42 L33 45 L36 42 L38 45" fill="none" stroke="#FCD116" stroke-width="1.3" stroke-linejoin="round"/>' +
-        // Anneaux métalliques et bourrelet supérieur
         '<ellipse cx="32" cy="14" rx="16.5" ry="5.5" fill="#D97706" stroke="#4A220A" stroke-width="1.6"/>' +
         '<ellipse cx="32" cy="13.5" rx="14.5" ry="4.2" fill="#FEF3C7" stroke="#92400E" stroke-width="1.4"/>' +
-        // Anneau de tension inférieur et cordages en losanges
         '<path d="M24 33 Q32 36 40 33" fill="none" stroke="#3E1D09" stroke-width="2.2" stroke-linecap="round"/>' +
         '<path d="M18 17 L24 33 L24 18 L30 34 L32 19 L36 34 L40 18 L40 33 L46 17" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linejoin="round"/>' +
-        // Mailloche de tambour posée en diagonale
         '<line x1="41" y1="22" x2="56" y2="7" stroke="#5D4037" stroke-width="2.6" stroke-linecap="round"/>' +
         '<circle cx="40.5" cy="22.5" r="3.4" fill="#E47C43" stroke="#7C2D12" stroke-width="1.2"/>' +
       '</svg>';
@@ -2291,11 +2958,25 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
     '</svg>';
   }
 
+  function syllableChoiceHtml(count) {
+    var arcs = '';
+    for (var i = 0; i < count; i++) {
+      arcs += '<svg width="44" height="28" viewBox="0 0 44 28" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+        '<path d="M4 6 Q22 26 40 6" fill="none" stroke="#7C52B5" stroke-width="5.5" stroke-linecap="round"/>' +
+        '<circle cx="22" cy="19" r="3.5" fill="#E47C43"/>' +
+      '</svg>';
+    }
+    return '<span class="gs-syll-num">' + count + '</span><div class="gs-syll-arcs">' + arcs + '</div>';
+  }
+
   function topBar(inGame) {
     var brandPair = shuffle(CHARS).slice(0, 2);
+    var sectionLabel = selectedSection === 'ps'
+      ? 'Petite Section'
+      : (selectedSection === 'gs' ? 'Grande Section' : 'Moyenne Section');
     var sectionPill = selectedSection
       ? '<button class="level-pill ' + selectedSection + '" id="switch-section" title="Changer de section">' +
-          (selectedSection === 'ps' ? 'Petite Section' : 'Moyenne Section') + ' ▾' +
+          sectionLabel + ' ▾' +
         '</button>'
       : '';
 
@@ -2315,8 +2996,9 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
     if (inGame) {
       var currentStep = Math.min(round + 1, tot);
       var pct = Math.round((round / tot) * 100);
+      var fillCls = selectedSection === 'gs' ? 'progress-fill gs-fill' : 'progress-fill';
       mid = '<div class="progress-wrap">' +
-        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="progress-track"><div class="' + fillCls + '" style="width:' + pct + '%"></div></div>' +
         '<span class="progress-label">' + currentStep + ' / ' + tot + '</span>' +
       '</div>';
     } else if (selectedSection) {
@@ -2368,15 +3050,22 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
       '<main>' +
         '<div class="parent-gate">' +
           '<h1 class="parent-title">Choisis ta classe</h1>' +
-          '<p class="parent-sub">Sélectionne Petite ou Moyenne Section.</p>' +
+          '<p class="parent-sub">Sélectionne Petite, Moyenne ou Grande Section.</p>' +
           '<div class="section-grid">' +
             '<button type="button" class="section-card ps-card" id="pick-ps">' +
               '<img src="' + encodeURI(IMAGES_BASE_PATH + 'badge_petite_section.png') + '" alt="Petite Section" class="section-badge-img">' +
+              '<span class="section-age">3 – 4 ans • 10 manches</span>' +
               '<h2>Petite Section</h2>' +
             '</button>' +
             '<button type="button" class="section-card ms-card" id="pick-ms">' +
               '<img src="' + encodeURI(IMAGES_BASE_PATH + 'badge_moyenne_section.png') + '" alt="Moyenne Section" class="section-badge-img">' +
+              '<span class="section-age">4 – 5 ans • 20 manches</span>' +
               '<h2>Moyenne Section</h2>' +
+            '</button>' +
+            '<button type="button" class="section-card gs-card" id="pick-gs">' +
+              '<img src="' + encodeURI(IMAGES_BASE_PATH + 'badge_grande_section.png') + '" alt="Grande Section" class="section-badge-img">' +
+              '<span class="section-age">5 – 6 ans • 30 manches</span>' +
+              '<h2>Grande Section</h2>' +
             '</button>' +
           '</div>' +
         '</div>' +
@@ -2391,28 +3080,44 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
       selectedSection = 'ms';
       renderHomeMenu();
     };
+    document.getElementById('pick-gs').onclick = function () {
+      selectedSection = 'gs';
+      renderHomeMenu();
+    };
   }
 
   function renderHomeMenu() {
     if (!selectedSection) return renderParentSectionChoice();
     var homePair = shuffle(CHARS).slice(0, 2);
-    var tiles = selectedSection === 'ps'
-      ? [
-          { m: 'ps_objets', c: 't-col', label: 'Les objets', svg: itemSvg('mangue', '') },
-          { m: 'ps_couleurs', c: 't-cnt', label: 'Les couleurs', svg: '<svg width="64" height="52" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet"><circle cx="28" cy="40" r="18" fill="#E53935" stroke="#fff" stroke-width="3"/><circle cx="52" cy="40" r="18" fill="#FACC15" stroke="#fff" stroke-width="3"/><circle cx="76" cy="40" r="18" fill="#2563EB" stroke="#fff" stroke-width="3"/></svg>' },
-          { m: 'ps_formes', c: 't-shp', label: 'Les formes', svg: '<svg width="64" height="52" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet"><circle cx="32" cy="42" r="20" fill="#FFC83D"/><polygon points="72,18 92,62 52,62" fill="#fff"/></svg>' },
-          { m: 'ps_tailles', c: 't-teal', label: 'Grand & Petit', svg: '<svg width="64" height="52" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet"><circle cx="34" cy="42" r="24" fill="#FFC83D"/><circle cx="76" cy="52" r="11" fill="#fff"/></svg>' },
-          { m: 'ps_animaux', c: 't-amb', label: 'Bruits d’animaux', svg: animalSvg('coq', '') },
-          { m: 'ps_quantites', c: 't-fr', label: '1, 2, Beaucoup', isChars: true }
-        ]
-      : [
-          { m: 'ms_compter', c: 't-cnt', label: 'Compter 1 à 6', svg: '<svg width="96" height="54" viewBox="0 0 140 80" preserveAspectRatio="xMidYMid meet"><text x="70" y="58" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="42" fill="#fff">1 à 6</text></svg>' },
-          { m: 'ms_formes', c: 't-shp', label: 'Formes & Tailles', svg: '<svg width="64" height="52" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet"><polygon points="50,6 60,30 86,30 65,45 73,70 50,55 27,70 35,45 14,30 40,30" fill="#FFC83D"/></svg>' },
-          { m: 'ms_initiales', c: 't-teal', label: 'Initiales', svg: '<svg width="64" height="52" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet"><text x="50" y="60" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="54" fill="#fff">A Y</text></svg>' },
-          { m: 'ms_suites', c: 't-col', label: 'Suites logiques', svg: '<svg width="64" height="52" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet"><circle cx="20" cy="40" r="14" fill="#FFC83D"/><rect x="38" y="26" width="26" height="26" rx="4" fill="#fff"/><circle cx="82" cy="40" r="14" fill="#FFC83D"/></svg>' },
-          { m: 'ms_animaux', c: 't-amb', label: 'Bruits d’animaux', svg: animalSvg('coq', '') },
-          { m: 'ms_espace', c: 't-fr', label: 'Dans l’espace', isChars: true }
-        ];
+    var tiles;
+    if (selectedSection === 'ps') {
+      tiles = [
+        { m: 'ps_objets', c: 't-col', label: 'Les objets', svg: itemSvg('mangue', '') },
+        { m: 'ps_couleurs', c: 't-cnt', label: 'Les couleurs', svg: '<svg width="64" height="52" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet"><circle cx="28" cy="40" r="18" fill="#E53935" stroke="#fff" stroke-width="3"/><circle cx="52" cy="40" r="18" fill="#FACC15" stroke="#fff" stroke-width="3"/><circle cx="76" cy="40" r="18" fill="#2563EB" stroke="#fff" stroke-width="3"/></svg>' },
+        { m: 'ps_formes', c: 't-shp', label: 'Les formes', svg: '<svg width="64" height="52" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet"><circle cx="32" cy="42" r="20" fill="#FFC83D"/><polygon points="72,18 92,62 52,62" fill="#fff"/></svg>' },
+        { m: 'ps_tailles', c: 't-teal', label: 'Grand & Petit', svg: '<svg width="64" height="52" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet"><circle cx="34" cy="42" r="24" fill="#FFC83D"/><circle cx="76" cy="52" r="11" fill="#fff"/></svg>' },
+        { m: 'ps_animaux', c: 't-amb', label: 'Bruits d’animaux', svg: animalSvg('coq', '') },
+        { m: 'ps_quantites', c: 't-fr', label: '1, 2, Beaucoup', isChars: true }
+      ];
+    } else if (selectedSection === 'gs') {
+      tiles = [
+        { m: 'gs_additions', c: 't-gs-purp', label: "Additions jusqu'à 10", svg: '<svg width="96" height="54" viewBox="0 0 140 80" preserveAspectRatio="xMidYMid meet"><text x="70" y="56" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="40" fill="#FDE68A">3 + 4 = ?</text></svg>' },
+        { m: 'gs_trace', c: 't-teal', label: 'Tracé des lettres', svg: '<svg width="96" height="54" viewBox="0 0 140 80" preserveAspectRatio="xMidYMid meet"><text x="54" y="58" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="48" fill="#fff" stroke="#FCD34D" stroke-width="2" stroke-dasharray="5 3">A</text><path d="M88 54 L112 22 L120 29 L96 61 L85 63 Z" fill="#FCD34D"/><polygon points="112,22 118,15 126,22 120,29" fill="#E47C43"/></svg>' },
+        { m: 'gs_lecture', c: 't-col', label: 'Lire les petits mots', svg: '<svg width="96" height="54" viewBox="0 0 140 80" preserveAspectRatio="xMidYMid meet"><rect x="14" y="14" width="112" height="52" rx="14" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="3"/><text x="70" y="50" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="28" fill="#fff">MANGUE</text></svg>' },
+        { m: 'gs_nombres', c: 't-cnt', label: 'Avant et Après', svg: '<svg width="96" height="54" viewBox="0 0 140 80" preserveAspectRatio="xMidYMid meet"><text x="70" y="55" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="34" fill="#fff">11 • 12 • ?</text></svg>' },
+        { m: 'gs_complements', c: 't-gs-gold', label: 'Compléments à 10', svg: '<svg width="96" height="54" viewBox="0 0 140 80" preserveAspectRatio="xMidYMid meet"><rect x="20" y="16" width="100" height="48" rx="10" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="3"/><circle cx="42" cy="30" r="7" fill="#fff"/><circle cx="70" cy="30" r="7" fill="#fff"/><circle cx="98" cy="30" r="7" fill="#fff"/><circle cx="42" cy="50" r="7" fill="#fff"/><circle cx="70" cy="50" r="7" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 2"/><circle cx="98" cy="50" r="7" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 2"/></svg>' },
+        { m: 'gs_intrus', c: 't-fr', label: "Trouve l'intrus", isChars: true }
+      ];
+    } else {
+      tiles = [
+        { m: 'ms_compter', c: 't-cnt', label: 'Compter 1 à 6', svg: '<svg width="96" height="54" viewBox="0 0 140 80" preserveAspectRatio="xMidYMid meet"><text x="70" y="58" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="42" fill="#fff">1 à 6</text></svg>' },
+        { m: 'ms_formes', c: 't-shp', label: 'Formes & Tailles', svg: '<svg width="64" height="52" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet"><polygon points="50,6 60,30 86,30 65,45 73,70 50,55 27,70 35,45 14,30 40,30" fill="#FFC83D"/></svg>' },
+        { m: 'ms_initiales', c: 't-teal', label: 'Initiales', svg: '<svg width="64" height="52" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet"><text x="50" y="60" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="54" fill="#fff">A Y</text></svg>' },
+        { m: 'ms_suites', c: 't-col', label: 'Suites logiques', svg: '<svg width="64" height="52" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet"><circle cx="20" cy="40" r="14" fill="#FFC83D"/><rect x="38" y="26" width="26" height="26" rx="4" fill="#fff"/><circle cx="82" cy="40" r="14" fill="#FFC83D"/></svg>' },
+        { m: 'ms_animaux', c: 't-amb', label: 'Bruits d’animaux', svg: animalSvg('coq', '') },
+        { m: 'ms_espace', c: 't-fr', label: 'Dans l’espace', isChars: true }
+      ];
+    }
 
     var html = topBar(false) + '<main><div class="tiles">';
     tiles.forEach(function (t) {
@@ -2447,6 +3152,170 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
     var i, others, correct;
     var speakerRole = defaultSpeakerForMode(mode);
     var guideChar = pickSpeakerChar(speakerRole);
+
+    // =====================================================================
+    // GRANDE SECTION (5 - 6 ANS) — 6 MINI-JEUX
+    // =====================================================================
+
+    // 1. ADDITIONS JUSQU'À 10 (gs_additions)
+    if (mode === 'gs_additions') {
+      var addCombos = [];
+      for (var a = 1; a <= 8; a++) {
+        for (var b = 1; b <= 9 - a; b++) {
+          if (a + b >= 2 && a + b <= 10) {
+            addCombos.push({ a: a, b: b, sum: a + b });
+          }
+        }
+      }
+      var pickedAdd = drawRandomVariant(addCombos, function (x) { return 'gs-add-' + x.a + '+' + x.b; });
+      var addItem = pick(GS_ADD_ITEMS);
+      var groupAHtml = '';
+      for (i = 0; i < pickedAdd.a; i++) groupAHtml += itemSvg(addItem.id, '');
+      var groupBHtml = '';
+      for (i = 0; i < pickedAdd.b; i++) groupBHtml += itemSvg(addItem.id, '');
+
+      var boardHtml = '<div class="gs-add-board">' +
+        '<div class="gs-add-group">' + groupAHtml + '</div>' +
+        '<span class="gs-math-op">+</span>' +
+        '<div class="gs-add-group">' + groupBHtml + '</div>' +
+        '<span class="gs-math-op">=</span>' +
+        '<div class="gs-math-mystery">?</div>' +
+      '</div>';
+      var wrongAdd = shuffle([2, 3, 4, 5, 6, 7, 8, 9, 10].filter(function (n) { return n !== pickedAdd.sum; })).slice(0, 2);
+      return {
+        guideChar: guideChar,
+        prompt: 'Quel est le resultat de ce calcul?',
+        stage: boardHtml,
+        correct: String(pickedAdd.sum),
+        choices: shuffle([pickedAdd.sum].concat(wrongAdd)).map(function (v) {
+          return { id: String(v), html: String(v) };
+        })
+      };
+    }
+
+    // 2. TRACÉ DES LETTRES (gs_trace — CURSEUR CONTRAINT SUR UN RAIL PHYSIQUE)
+    if (mode === 'gs_trace') {
+      var pickedLetter = drawRandomVariant(GS_TRACE_LETTERS, function (item) {
+        return 'gs-tr-' + item.letter;
+      });
+      return {
+        isTraceGame: true,
+        traceData: pickedLetter,
+        traceLetter: pickedLetter.letter,
+        traceAudioFile: pickedLetter.audioFile || ('lettre' + pickedLetter.letter + '.mp3'),
+        guideChar: guideChar,
+        prompt: pickedLetter.prompt || ('Trace la lettre ' + pickedLetter.letter)
+      };
+    }
+
+    // 3. LIRE LES PETITS MOTS (gs_lecture)
+    if (mode === 'gs_lecture') {
+      var targetWord = drawRandomVariant(GS_READING_WORDS, function (w) { return 'gs-read-' + w.id; });
+      var distractorWords = shuffle(GS_READING_WORDS.filter(function (w) { return w.id !== targetWord.id; })).slice(0, 2);
+      var readStage = '<div class="gs-word-banner">' + targetWord.word + '</div>';
+      return {
+        guideChar: guideChar,
+        prompt: "Lis le mot et touche l'image correspondante",
+        stage: readStage,
+        correct: targetWord.id,
+        choices: shuffle([targetWord].concat(distractorWords)).map(function (w) {
+          return {
+            id: w.id,
+            html: w.kind === 'animal' ? animalSvg(w.id, '') : itemSvg(w.id, '')
+          };
+        })
+      };
+    }
+
+    // 4. AVANT ET APRÈS (1 à 15) (gs_nombres)
+    if (mode === 'gs_nombres') {
+      var numCombos = [];
+      for (var n = 2; n <= 14; n++) {
+        numCombos.push({ base: n, dir: 'avant', ans: n - 1 });
+        numCombos.push({ base: n, dir: 'apres', ans: n + 1 });
+      }
+      var pickedNum = drawRandomVariant(numCombos, function (x) { return 'gs-num-' + x.base + '-' + x.dir; });
+      var cellsHtml = '';
+      if (pickedNum.dir === 'avant') {
+        cellsHtml = '<div class="gs-num-line">' +
+          '<div class="gs-num-cell mystery-num">?</div>' +
+          '<div class="gs-num-cell target-num">' + pickedNum.base + '</div>' +
+          '<div class="gs-num-cell">' + (pickedNum.base + 1) + '</div>' +
+        '</div>';
+      } else {
+        cellsHtml = '<div class="gs-num-line">' +
+          '<div class="gs-num-cell">' + (pickedNum.base - 1) + '</div>' +
+          '<div class="gs-num-cell target-num">' + pickedNum.base + '</div>' +
+          '<div class="gs-num-cell mystery-num">?</div>' +
+        '</div>';
+      }
+      var numPrompt = pickedNum.dir === 'avant'
+        ? 'Quel nombre est juste avant le nombre en bleu'
+        : 'Quel nombre est juste apres le nombre en bleu?';
+      var numPool = [];
+      for (var k = 1; k <= 15; k++) {
+        if (k !== pickedNum.ans) numPool.push(k);
+      }
+      var wrongNums = shuffle(numPool).slice(0, 2);
+      return {
+        guideChar: guideChar,
+        prompt: numPrompt,
+        stage: cellsHtml,
+        correct: String(pickedNum.ans),
+        choices: shuffle([pickedNum.ans].concat(wrongNums)).map(function (v) {
+          return { id: String(v), html: String(v) };
+        })
+      };
+    }
+
+    // 5. COMPLÉMENTS À 10 (BOÎTE DE 10) (gs_complements)
+    if (mode === 'gs_complements') {
+      var filledCount = drawRandomVariant([1, 2, 3, 4, 5, 6, 7, 8, 9], function (x) { return 'gs-ten-' + x; });
+      var missingCount = 10 - filledCount;
+      var slotsHtml = '';
+      for (var sIdx = 0; sIdx < 10; sIdx++) {
+        if (sIdx < filledCount) {
+          slotsHtml += '<div class="gs-ten-slot"><div class="gs-token"></div></div>';
+        } else {
+          slotsHtml += '<div class="gs-ten-slot"><div class="gs-token-empty"></div></div>';
+        }
+      }
+      var frameHtml = '<div class="gs-ten-frame" aria-label="Boîte de 10 avec ' + filledCount + ' jetons">' + slotsHtml + '</div>';
+      var wrongMissing = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9].filter(function (v) { return v !== missingCount; })).slice(0, 2);
+      return {
+        guideChar: guideChar,
+        prompt: 'Combien manque-t-il de jetons pour faire 10 ?',
+        stage: frameHtml,
+        correct: String(missingCount),
+        choices: shuffle([missingCount].concat(wrongMissing)).map(function (v) {
+          return { id: String(v), html: String(v) };
+        })
+      };
+    }
+
+    // 6. TROUVE L'INTRUS (gs_intrus)
+    if (mode === 'gs_intrus') {
+      var grp = drawRandomVariant(GS_INTRUS_GROUPS, function (g) { return 'gs-int-' + g.id; });
+      function renderIntrusCard(entry) {
+        if (entry.kind === 'animal') return animalSvg(entry.id, '');
+        if (entry.kind === 'shape') {
+          var shObj = SHAPES_MS.find(function (sh) { return sh.id === entry.shape; }) || SHAPES_MS[0];
+          return '<svg width="96" height="96" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" fill="' + entry.color + '" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round">' + shObj.svg + '</svg>';
+        }
+        return itemSvg(entry.id, '');
+      }
+      var intrusChoices = shuffle([
+        { id: 'odd', html: renderIntrusCard(grp.odd) },
+        { id: 'same_1', html: renderIntrusCard(grp.same[0]) },
+        { id: 'same_2', html: renderIntrusCard(grp.same[1]) }
+      ]);
+      return {
+        guideChar: guideChar,
+        prompt: "Trouve l'intru",
+        correct: 'odd',
+        choices: intrusChoices
+      };
+    }
 
     // --- PETITE SECTION : BRUITS D'ANIMAUX (2 choix, 10 manches) ---
     if (mode === 'ps_animaux') {
@@ -2533,478 +3402,907 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
     }
 
     if (mode === 'ps_tailles') {
-      var psSizePool = [];
+      var psSizeCombo = [];
       SIZE_ITEMS.forEach(function (it) {
-        psSizePool.push({ item: it, size: 'small' });
-        psSizePool.push({ item: it, size: 'big' });
+        psSizeCombo.push({ item: it, askBig: true });
+        psSizeCombo.push({ item: it, askBig: false });
       });
-      var pickedPsSize = drawRandomVariant(psSizePool, function (x) { return 'ps-sz-' + x.item.id + '-' + x.size; });
-      var sIt = pickedPsSize.item;
-      var isBig = pickedPsSize.size === 'big';
-      var promptSize = isBig
-        ? ('Touche ' + (sIt.gender === 'f' ? 'la plus grande ' : 'le plus grand ') + sIt.label + ' !')
-        : ('Touche ' + (sIt.gender === 'f' ? 'la plus petite ' : 'le plus petit ') + sIt.label + ' !');
+      var pickedPsSize = drawRandomVariant(psSizeCombo, function (c) {
+        return 'ps-size-' + c.item.id + '-' + (c.askBig ? 'big' : 'small');
+      });
+      var psSizeItem = pickedPsSize.item;
+      var askBig = pickedPsSize.askBig;
+      var adj = askBig
+        ? (psSizeItem.gender === 'f' ? 'plus grande' : 'plus grand')
+        : (psSizeItem.gender === 'f' ? 'plus petite' : 'plus petit');
+      var art = psSizeItem.gender === 'f' ? 'la' : 'le';
       return {
         twoCols: true,
         guideChar: guideChar,
-        prompt: promptSize,
-        correct: pickedPsSize.size,
+        prompt: 'Touche ' + art + ' ' + adj + ' ' + psSizeItem.label + ' !',
+        correct: askBig ? 'big' : 'small',
         choices: shuffle([
-          { id: 'small', html: sizeItemSvg(sIt.id, 0.34) },
-          { id: 'big', html: sizeItemSvg(sIt.id, 1.00) }
+          { id: 'big', html: sizeItemSvg(psSizeItem.id, 1.38) },
+          { id: 'small', html: sizeItemSvg(psSizeItem.id, 0.56) }
         ])
       };
     }
 
     if (mode === 'ps_quantites') {
-      var psQtyPool = [];
-      PS_QTY_ITEMS.forEach(function (it) {
-        PS_QUANTITIES.forEach(function (qt) {
-          psQtyPool.push({ item: it, qty: qt });
+      var psQtyCombo = [];
+      PS_QUANTITIES.forEach(function (qOpt) {
+        PS_QTY_ITEMS.forEach(function (qItem) {
+          psQtyCombo.push({ qOpt: qOpt, qItem: qItem });
         });
       });
-      var pickedQty = drawRandomVariant(psQtyPool, function (x) { return 'ps-qt-' + x.item.id + '-' + x.qty.id; });
-      var otherQty = pick(PS_QUANTITIES.filter(function (qt) { return qt.id !== pickedQty.qty.id; }));
-      function renderQtyCluster(itemId, count) {
-        var out = '';
-        for (var k = 0; k < count; k++) out += itemSvg(itemId, '');
-        return out;
+      var pickedPsQty = drawRandomVariant(psQtyCombo, function (c) {
+        return 'ps-qty-' + c.qOpt.id + '-' + c.qItem.id;
+      });
+      var targetQ = pickedPsQty.qOpt;
+      var qtyItem = pickedPsQty.qItem;
+      var distractorQ = pick(PS_QUANTITIES.filter(function (x) { return x.id !== targetQ.id; }));
+      function buildQtyCard(qObj) {
+        var icons = '';
+        for (var k = 0; k < qObj.count; k++) icons += itemSvg(qtyItem.id, '');
+        return { id: qObj.id, cls: 'qty-card', html: icons };
       }
       return {
         twoCols: true,
         guideChar: guideChar,
-        prompt: pickedQty.qty.prompt(pickedQty.item),
-        correct: pickedQty.qty.id,
-        choices: shuffle([pickedQty.qty, otherQty]).map(function (qt) {
-          return {
-            id: qt.id,
-            cls: 'qty-card',
-            html: renderQtyCluster(pickedQty.item.id, qt.count)
-          };
-        })
+        prompt: targetQ.prompt(qtyItem),
+        correct: targetQ.id,
+        choices: shuffle([buildQtyCard(targetQ), buildQtyCard(distractorQ)])
       };
     }
 
     // --- MOYENNE SECTION ---
     if (mode === 'ms_compter') {
-      var msCombos = [];
-      [1, 2, 3, 4, 5, 6].forEach(function (n) {
-        msCombos.push({ n: n, kind: 'dice', item: 'dice' });
-        COUNT_FRUITS.forEach(function (fruit) {
-          msCombos.push({ n: n, kind: 'items', item: fruit });
+      var msCountCombo = [];
+      for (var dVal = 1; dVal <= 6; dVal++) {
+        msCountCombo.push({ kind: 'dice', n: dVal });
+        COUNT_FRUITS.forEach(function (frId) {
+          msCountCombo.push({ kind: 'fruit', n: dVal, fruit: frId });
         });
-      });
-      var mc = drawRandomVariant(msCombos, function (x) { return x.n + '-' + x.kind + '-' + x.item; });
-      var mn = mc.n, mStage = '', mPrompt = '';
-      if (mc.kind === 'dice') {
-        mStage = '<button class="balloon-btn">' + diceDotsSvg(mn, 'stage-card') + '</button>';
-        mPrompt = 'Combien de points sur le dé ?';
-      } else {
-        var fruitLabels = {
-          mangue: { sing: 'Combien de mangue tu vois ?', plur: 'Combien de mangues tu vois ?' },
-          banane: { sing: 'Combien de banane tu vois ?', plur: 'Combien de bananes tu vois ?' },
-          ananas: { sing: "Combien d'ananas tu vois ?", plur: "Combien d'ananas tu vois ?" },
-          cacao: { sing: 'Combien de cabosse de cacao tu vois ?', plur: 'Combien de cabosses de cacao tu vois ?' },
-          panier: { sing: 'Combien de panier tu vois ?', plur: 'Combien de paniers tu vois ?' },
-          calebasse: { sing: 'Combien de calebasse tu vois ?', plur: 'Combien de calebasses tu vois ?' },
-          poisson: { sing: 'Combien de poisson tu vois ?', plur: 'Combien de poissons tu vois ?' },
-          fleur: { sing: 'Combien de fleur tu vois ?', plur: 'Combien de fleurs tu vois ?' },
-          papillon: { sing: 'Combien de papillon tu vois ?', plur: 'Combien de papillons tu vois ?' },
-          arbre: { sing: "Combien d'arbre tu vois ?", plur: "Combien d'arbres tu vois ?" }
-        };
-        var fl = fruitLabels[mc.item] || { sing: "Combien d'image tu vois ?", plur: "Combien d'images tu vois ?" };
-        for (i = 0; i < mn; i++) mStage += '<button class="balloon-btn">' + itemSvg(mc.item, 'balloon') + '</button>';
-        mPrompt = mn === 1 ? fl.sing : fl.plur;
       }
-      var mOthers = shuffle([1, 2, 3, 4, 5, 6].filter(function (x) { return x !== mn; })).slice(0, 2);
+      var pickedMsCount = drawRandomVariant(msCountCombo, function (c) {
+        return 'ms-cnt-' + c.kind + '-' + (c.fruit || 'dice') + '-' + c.n;
+      });
+      var n = pickedMsCount.n;
+      var isDice = pickedMsCount.kind === 'dice';
+      others = shuffle([1, 2, 3, 4, 5, 6].filter(function (x) { return x !== n; })).slice(0, 2);
+
+      if (isDice) {
+        return {
+          guideChar: guideChar,
+          prompt: 'Combien de points sur le dé ?',
+          stage: diceDotsSvg(n),
+          correct: String(n),
+          choices: shuffle([n].concat(others)).map(function (x) { return { id: String(x), html: String(x) }; })
+        };
+      }
+
+      var fruit = pickedMsCount.fruit;
+      var fruitMap = {
+        mangue: { sing: 'mangue', plur: 'mangues', deSing: 'de mangue', dePlur: 'de mangues' },
+        banane: { sing: 'banane', plur: 'bananes', deSing: 'de banane', dePlur: 'de bananes' },
+        ananas: { sing: 'ananas', plur: 'ananas', deSing: "d'ananas", dePlur: "d'ananas" },
+        cacao: { sing: 'cabosse de cacao', plur: 'cabosses de cacao', deSing: 'de cabosse de cacao', dePlur: 'de cabosses de cacao' },
+        panier: { sing: 'panier', plur: 'paniers', deSing: 'de panier', dePlur: 'de paniers' },
+        calebasse: { sing: 'calebasse', plur: 'calebasses', deSing: 'de calebasse', dePlur: 'de calebasses' },
+        poisson: { sing: 'poisson', plur: 'poissons', deSing: 'de poisson', dePlur: 'de poissons' },
+        fleur: { sing: 'fleur', plur: 'fleurs', deSing: 'de fleur', dePlur: 'de fleurs' },
+        papillon: { sing: 'papillon', plur: 'papillons', deSing: 'de papillon', dePlur: 'de papillons' },
+        arbre: { sing: 'arbre', plur: 'arbres', deSing: "d'arbre", dePlur: "d'arbres" }
+      };
+      var fInfo = fruitMap[fruit] || { sing: fruit, plur: fruit + 's', deSing: 'de ' + fruit, dePlur: 'de ' + fruit + 's' };
+      var items = '';
+      for (i = 0; i < n; i++) items += itemSvg(fruit);
       return {
         guideChar: guideChar,
-        prompt: mPrompt,
-        stage: mStage,
-        many: (mn >= 4),
-        correct: String(mn),
-        choices: shuffle([mn].concat(mOthers)).map(function (v) {
-          return { id: String(v), html: String(v) };
-        })
+        prompt: 'Combien ' + (n > 1 ? fInfo.dePlur : fInfo.deSing) + ' tu vois ?',
+        stage: items,
+        many: n > 4,
+        correct: String(n),
+        choices: shuffle([n].concat(others)).map(function (x) { return { id: String(x), html: String(x) }; })
       };
     }
 
     if (mode === 'ms_formes') {
-      var formePool = [];
-      CHARS.forEach(function (ch) {
-        formePool.push({ kind: 'char', char: ch });
+      var msFormesPool = [];
+      SHAPES_MS.forEach(function (sh) {
+        msFormesPool.push({ sub: 'shape', shape: sh });
       });
-      SIZE_ITEMS.forEach(function (it) {
-        ['small', 'medium', 'big'].forEach(function (sz) {
-          formePool.push({ kind: 'size', item: it, size: sz });
+      SIZE_ITEMS.forEach(function (szIt) {
+        ['petit', 'moyen', 'grand'].forEach(function (szTag) {
+          msFormesPool.push({ sub: 'size', item: szIt, targetTag: szTag });
         });
       });
-      SHAPES_MS.forEach(function (sh) {
-        formePool.push({ kind: 'shape', shape: sh });
+      var pickedFormeOrSize = drawRandomVariant(msFormesPool, function (c) {
+        return c.sub === 'shape' ? ('ms-shp-' + c.shape.id) : ('ms-sz-' + c.item.id + '-' + c.targetTag);
       });
 
-      var pickedForme = drawRandomVariant(formePool, function (x) {
-        if (x.kind === 'char') return 'c-' + x.char.id;
-        if (x.kind === 'size') return 's-' + x.item.id + '-' + x.size;
-        return 'sh-' + x.shape.id;
-      });
-
-      if (pickedForme.kind === 'char') {
-        var targetChar = pickedForme.char;
-        var otherChars = shuffle(CHARS.filter(function (c) { return c.id !== targetChar.id; })).slice(0, 2);
+      if (pickedFormeOrSize.sub === 'shape') {
+        correct = pickedFormeOrSize.shape;
+        others = shuffle(SHAPES_MS.filter(function (s) { return s.id !== correct.id; })).slice(0, 2);
+        var cols = shuffle(['#E47C43', '#4D8F78', '#2563EB', '#EAB308', '#EC4899', '#7C87A5']);
         return {
-          guideChar: null,
-          speakerRole: targetChar.name === 'Yao' ? 'yao' : 'aya',
-          prompt: 'Trouve ' + targetChar.name + ' qui porte ' + targetChar.clue + ' !',
-          correct: targetChar.id,
-          charObj: targetChar,
-          choices: shuffle([targetChar].concat(otherChars)).map(function (c) {
-            return { id: c.id, cls: 'char', html: charImg(c) };
+          guideChar: guideChar,
+          prompt: 'Où se trouve ' + correct.say + ' ?',
+          correct: correct.id,
+          choices: shuffle([correct].concat(others)).map(function (s, idx) {
+            return {
+              id: s.id,
+              html: '<svg width="96" height="96" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" fill="' + cols[idx] + '" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round">' + s.svg + '</svg>'
+            };
           })
         };
       }
-      if (pickedForme.kind === 'size') {
-        var szItem = pickedForme.item;
-        var target = pickedForme.size;
-        var labelTarget = target === 'small'
-          ? (szItem.gender === 'f' ? 'la plus petite ' : 'le plus petit ')
-          : (target === 'big'
-            ? (szItem.gender === 'f' ? 'la plus grande ' : 'le plus grand ')
-            : (szItem.gender === 'f' ? 'la moyenne ' : 'le moyen '));
-        return {
-          guideChar: guideChar,
-          prompt: 'Touche ' + labelTarget + szItem.label + ' !',
-          correct: target,
-          choices: shuffle([
-            { id: 'small', html: sizeItemSvg(szItem.id, 0.28) },
-            { id: 'medium', html: sizeItemSvg(szItem.id, 0.56) },
-            { id: 'big', html: sizeItemSvg(szItem.id, 1.00) }
-          ])
-        };
-      }
-      correct = pickedForme.shape;
-      others = shuffle(SHAPES_MS.filter(function (s) { return s.id !== correct.id; })).slice(0, 2);
-      var sCols = shuffle(['#7C87A5', '#E47C43', '#4D8F78', '#D48D4D', '#CB654F', '#5D91A0', '#E11D48']);
+
+      var item = pickedFormeOrSize.item;
+      var targetTag = pickedFormeOrSize.targetTag;
+      var sizes = [
+        { id: 'petit', factor: 0.56, word: item.gender === 'f' ? 'la plus petite' : 'le plus petit' },
+        { id: 'moyen', factor: 0.92, word: item.gender === 'f' ? 'la moyenne' : 'le moyen' },
+        { id: 'grand', factor: 1.34, word: item.gender === 'f' ? 'la plus grande' : 'le plus grand' }
+      ];
+      var chosen = sizes.find(function (s) { return s.id === targetTag; }) || sizes[0];
       return {
         guideChar: guideChar,
-        prompt: 'Où se trouve ' + correct.say + ' ?',
-        correct: correct.id,
-        choices: shuffle([correct].concat(others)).map(function (s, idx) {
-          return { id: s.id, html: '<svg width="88" height="88" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" fill="' + sCols[idx] + '" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round">' + s.svg + '</svg>' };
+        prompt: 'Touche ' + chosen.word + ' ' + item.label + ' !',
+        correct: chosen.id,
+        choices: shuffle(sizes).map(function (sz) {
+          return { id: sz.id, html: sizeItemSvg(item.id, sz.factor) };
         })
       };
     }
 
     if (mode === 'ms_initiales') {
-      var initPool = WORDS_CI.map(function (w) {
+      var msInitPool = [];
+      CHARS.forEach(function (ch) {
+        msInitPool.push({ kind: 'char', charObj: ch });
+      });
+      WORDS_CI.forEach(function (wd) {
+        msInitPool.push({ kind: 'word', wordObj: wd });
+      });
+      var pickedInit = drawRandomVariant(msInitPool, function (c) {
+        return c.kind === 'char' ? ('ms-ini-c-' + c.charObj.id) : ('ms-ini-w-' + c.wordObj.id);
+      });
+
+      var allLetters = ['A', 'Y', 'M', 'B', 'S', 'C', 'P', 'R', 'O', 'F'];
+      if (pickedInit.kind === 'char') {
+        var ch = pickedInit.charObj;
+        others = shuffle(allLetters.filter(function (l) { return l !== ch.initial; })).slice(0, 2);
         return {
-          id: w.id,
-          prompt: 'Quelle est la première lettre du mot ' + w.word + ' ?',
-          initial: w.initial,
-          stageHtml: itemSvg(w.id, 'stage-card'),
-          charObj: null
-        };
-      }).concat(CHARS.map(function (ch) {
-        return {
-          id: ch.id,
+          guideChar: guideChar,
           prompt: 'Quelle est la première lettre de son prénom ?',
-          initial: ch.initial,
-          stageHtml: charImg(ch, 'stage-char'),
-          charObj: ch
+          stage: charImg(ch, 'stage-char'),
+          correct: ch.initial,
+          choices: shuffle([ch.initial].concat(others)).map(function (l) {
+            return { id: l, html: l };
+          })
         };
-      }));
-      var pickedInit = drawRandomVariant(initPool, function (x) { return x.id; });
-      var allLetters = ['A', 'B', 'C', 'F', 'M', 'O', 'P', 'R', 'S', 'Y'];
-      var wrongLetters = shuffle(allLetters.filter(function (l) { return l !== pickedInit.initial; })).slice(0, 2);
-      var initRole = pickedInit.charObj ? (pickedInit.charObj.name === 'Yao' ? 'yao' : 'aya') : 'aya';
+      }
+      var w = pickedInit.wordObj;
+      others = shuffle(allLetters.filter(function (l) { return l !== w.initial; })).slice(0, 2);
       return {
-        guideChar: pickedInit.charObj ? null : pickSpeakerChar('aya'),
-        speakerRole: initRole,
-        charObj: pickedInit.charObj,
-        prompt: pickedInit.prompt,
-        stage: pickedInit.stageHtml,
-        correct: pickedInit.initial,
-        choices: shuffle([pickedInit.initial].concat(wrongLetters)).map(function (l) {
+        guideChar: guideChar,
+        prompt: 'Quelle est la première lettre du mot ' + w.word + ' ?',
+        stage: itemSvg(w.id),
+        correct: w.initial,
+        choices: shuffle([w.initial].concat(others)).map(function (l) {
           return { id: l, html: l };
         })
       };
     }
 
     if (mode === 'ms_suites') {
-      var elemPool = [
-        { id: 'cercle_r', svg: '<svg width="60" height="60" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid meet"><circle cx="30" cy="30" r="24" fill="#E47C43"/></svg>' },
-        { id: 'carre_j', svg: '<svg width="60" height="60" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid meet"><rect x="8" y="8" width="44" height="44" rx="6" fill="#F4C45B"/></svg>' },
-        { id: 'tri_v', svg: '<svg width="60" height="60" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid meet"><polygon points="30,6 54,52 6,52" fill="#4D8F78"/></svg>' },
-        { id: 'etoile_b', svg: '<svg width="60" height="60" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid meet"><polygon points="30,4 37,22 56,22 41,34 47,52 30,41 13,52 19,34 4,22 23,22" fill="#7C87A5"/></svg>' },
-        { id: 'mangue_s', svg: itemSvg('mangue', '') },
-        { id: 'banane_s', svg: itemSvg('banane', '') },
-        { id: 'ananas_s', svg: itemSvg('ananas', '') },
-        { id: 'fleur_s', svg: itemSvg('fleur', '') },
-        { id: 'papillon_s', svg: itemSvg('papillon', '') }
-      ];
-      var triplet = shuffle(elemPool);
-      var A = triplet[0], B = triplet[1], C = triplet[2];
-      var patternType = drawRandomVariant(['ABAB', 'AABB', 'ABCAB', 'AABBA'], function (p) { return p + '-' + A.id + '-' + B.id + '-' + C.id; });
-      var seq, ansItem;
-      if (patternType === 'AABB') {
-        seq = [A, A, B, B, A];
-        ansItem = A;
-      } else if (patternType === 'ABCAB') {
-        seq = [A, B, C, A, B];
-        ansItem = C;
-      } else if (patternType === 'AABBA') {
-        seq = [A, A, B, B, A];
-        ansItem = A;
-      } else {
-        seq = [A, B, A, B, A];
-        ansItem = B;
+      var pool = ['mangue', 'banane', 'ananas', 'cacao', 'djembe', 'soleil', 'panier', 'calebasse', 'poisson', 'fleur'];
+      var suitePairs = [];
+      for (var p1 = 0; p1 < pool.length; p1++) {
+        for (var p2 = 0; p2 < pool.length; p2++) {
+          if (p1 !== p2) suitePairs.push([pool[p1], pool[p2]]);
+        }
       }
-      var stripHtml = '<div class="seq-strip">' +
-        seq.map(function (el) { return '<div class="seq-cell">' + el.svg + '</div>'; }).join('') +
+      var pair = drawRandomVariant(suitePairs, function (pr) {
+        return 'ms-seq-' + pr[0] + '-' + pr[1];
+      });
+      var a = pair[0], b = pair[1];
+      var strip = '<div class="seq-strip">' +
+        '<div class="seq-cell">' + itemSvg(a, '') + '</div>' +
+        '<div class="seq-cell">' + itemSvg(b, '') + '</div>' +
+        '<div class="seq-cell">' + itemSvg(a, '') + '</div>' +
+        '<div class="seq-cell">' + itemSvg(b, '') + '</div>' +
         '<div class="seq-cell mystery">?</div>' +
       '</div>';
+      var wrong1 = b;
+      var wrong2 = pick(pool.filter(function (x) { return x !== a && x !== b; }));
       return {
         guideChar: guideChar,
-        prompt: "Choisis le dernier élément de la liste en fonction de l'ordre des objets affichés.",
-        stage: stripHtml,
-        correct: ansItem.id,
-        choices: shuffle([A, B, C]).map(function (el) { return { id: el.id, html: el.svg }; })
+        prompt: 'Choisis le dernier élément de la liste en fonction de l’ordre des objets affichés.',
+        stage: strip,
+        correct: a,
+        choices: shuffle([a, wrong1, wrong2]).map(function (id) {
+          return { id: id, html: itemSvg(id, '') };
+        })
       };
     }
 
-    var spaceCombos = [];
-    var posLabels = [
-      { id: 'sur',    phrase: function (obj, sup) { return 'Touche l’image où ' + obj.name + ' est sur ' + sup.name + ' !'; } },
-      { id: 'sous',   phrase: function (obj, sup) { return 'Touche l’image où ' + obj.name + ' est sous ' + sup.name + ' !'; } },
-      { id: 'gauche', phrase: function (obj, sup) { return 'Touche l’image où ' + obj.name + ' est à gauche ' + sup.deName + ' !'; } },
-      { id: 'droite', phrase: function (obj, sup) { return 'Touche l’image où ' + obj.name + ' est à droite ' + sup.deName + ' !'; } },
-      { id: 'devant', phrase: function (obj, sup) { return 'Touche l’image où ' + obj.name + ' est devant ' + sup.name + ' !'; } }
+    // --- DANS L'ESPACE (ms_espace) ---
+    var positions = [
+      { id: 'sur',    prep: function (sup) { return 'sur ' + sup.name; } },
+      { id: 'sous',   prep: function (sup) { return 'sous ' + sup.name; } },
+      { id: 'gauche', prep: function (sup) { return 'à gauche ' + sup.deName; } },
+      { id: 'droite', prep: function (sup) { return 'à droite ' + sup.deName; } },
+      { id: 'devant', prep: function (sup) { return 'devant ' + sup.name; } }
     ];
-
+    var spatialCombos = [];
     SPATIAL_SUPPORTS.forEach(function (sup) {
       SPATIAL_OBJECTS.forEach(function (obj) {
-        posLabels.forEach(function (pl) {
-          spaceCombos.push({
-            sup: sup,
-            obj: obj,
-            pos: pl
-          });
+        positions.forEach(function (pos) {
+          spatialCombos.push({ support: sup, obj: obj, pos: pos });
         });
       });
     });
-
-    var pickedSpace = drawRandomVariant(spaceCombos, function (sc) {
-      return sc.sup.id + '-' + sc.obj.id + '-' + sc.pos.id;
+    var pickedSpatial = drawRandomVariant(spatialCombos, function (c) {
+      return 'ms-esp-' + c.support.id + '-' + c.obj.id + '-' + c.pos.id;
     });
-
-    var availablePos = shuffle(posLabels.filter(function (p) {
-      if (p.id === pickedSpace.pos.id) return false;
-      if ((pickedSpace.pos.id === 'sous' && p.id === 'devant') || (pickedSpace.pos.id === 'devant' && p.id === 'sous')) return false;
-      return true;
-    })).slice(0, 2);
-
-    var distractorLayouts = shuffle([
-      {
-        id: 'd1',
-        supId: pickedSpace.sup.id,
-        objId: pickedSpace.obj.id,
-        posId: availablePos[0].id
-      },
-      {
-        id: 'd2',
-        supId: pickedSpace.sup.id,
-        objId: pickedSpace.obj.id,
-        posId: availablePos[1].id
-      }
-    ]);
-
-    var spaceChoices = shuffle([
-      {
-        id: 'correct_space',
-        cls: 'scene-card',
-        html: spatialSceneSvg(pickedSpace.sup.id, pickedSpace.obj.id, pickedSpace.pos.id)
-      },
-      {
-        id: distractorLayouts[0].id,
-        cls: 'scene-card',
-        html: spatialSceneSvg(distractorLayouts[0].supId, distractorLayouts[0].objId, distractorLayouts[0].posId)
-      },
-      {
-        id: distractorLayouts[1].id,
-        cls: 'scene-card',
-        html: spatialSceneSvg(distractorLayouts[1].supId, distractorLayouts[1].objId, distractorLayouts[1].posId)
-      }
-    ]);
+    var support = pickedSpatial.support;
+    var obj = pickedSpatial.obj;
+    var targetPos = pickedSpatial.pos;
+    var wrongPos = shuffle(positions.filter(function (p) { return p.id !== targetPos.id; })).slice(0, 2);
 
     return {
       guideChar: guideChar,
-      prompt: pickedSpace.pos.phrase(pickedSpace.obj, pickedSpace.sup),
-      correct: 'correct_space',
-      choices: spaceChoices
+      prompt: 'Touche l’image où ' + obj.name + ' est ' + targetPos.prep(support) + ' !',
+      correct: targetPos.id,
+      choices: shuffle([targetPos].concat(wrongPos)).map(function (p) {
+        return {
+          id: p.id,
+          cls: 'scene-card',
+          html: spatialSceneSvg(support.id, obj.id, p.id)
+        };
+      })
     };
   }
 
-  function next() {
-    if (round >= totalRoundsForSection()) return finish();
-    clearAnimalSoundTimer();
-    locked = false;
-    q = makeQuestion();
-    var stageCls = q.many ? 'stage many' : 'stage';
-    var guideHtml = q.guideChar ? charImg(q.guideChar, 'ask-char') : '';
-    var answersCls = q.twoCols ? 'answers two-cols' : 'answers';
+  function render() {
+    var guide = q.guideChar || pick(CHARS);
+    var speakerKey = guide.name.toLowerCase();
 
-    var activeSpeaker = q.speakerRole || defaultSpeakerForMode(mode);
-    var promptAudioKey = audioKeyForLine(activeSpeaker, q.prompt);
-    var html = topBar(true) +
-      '<main>' +
+    if (q.isTraceGame) {
+      var pillsHtml = '';
+      if (q.traceData && q.traceData.strokes.length > 1) {
+        for (var sIdx = 0; sIdx < q.traceData.strokes.length; sIdx++) {
+          pillsHtml += '<span class="trace-stroke-pill' + (sIdx === 0 ? ' active' : '') + '" id="stroke-pill-' + sIdx + '">' + (sIdx + 1) + '</span>';
+        }
+      }
+      var traceHtml = topBar(true) + '<main>' +
         '<div class="ask">' +
-          '<div class="say" data-speaker="' + activeSpeaker + '" data-audio-key="' + promptAudioKey + '">' + guideHtml + '<p>' + q.prompt + '</p></div>' +
-          (q.stage ? '<div class="' + stageCls + '" id="stage">' + q.stage + '</div>' : '') +
+          '<div class="say">' +
+            charImg(guide, 'ask-char') +
+            '<p id="qtext">' + q.prompt + '</p>' +
+          '</div>' +
         '</div>' +
-        '<div class="' + answersCls + '">';
+        '<div class="trace-board-wrap">' +
+          (pillsHtml ? '<div class="trace-stroke-dots">' + pillsHtml + '</div>' : '') +
+          '<div class="trace-rail-box" id="trace-rail-box">' +
+            '<canvas id="trace-canvas" aria-label="Rail de tracé pour la lettre ' + q.traceLetter + '"></canvas>' +
+          '</div>' +
+        '</div>' +
+      '</main>';
+      app.innerHTML = traceHtml;
+      bindBar();
+      playTraceLetterAudio(q.traceAudioFile, q.prompt);
+      setupRailTraceGame(q.traceData, guide);
+      return;
+    }
+
+    var answerGridClass = q.twoCols ? 'answers two-cols' : 'answers';
+    var html = topBar(true) + '<main>' +
+      '<div class="ask">' +
+        '<div class="say">' +
+          charImg(guide, 'ask-char') +
+          '<p id="qtext">' + q.prompt + '</p>' +
+        '</div>' +
+        (q.stage ? '<div class="stage' + (q.many ? ' many' : '') + '">' + q.stage + '</div>' : '') +
+      '</div>' +
+      '<div class="' + answerGridClass + '">';
     q.choices.forEach(function (c) {
-      var choiceSpeaker = (mode === 'ms_initiales') ? 'aya' : 'yao';
-      var choiceKey = audioKeyForLine(choiceSpeaker, c.id);
-      html += '<button class="ans ' + (c.cls || '') + '" data-id="' + c.id + '" data-speaker="' + choiceSpeaker + '" data-audio-key="' + choiceKey + '" aria-label="' + c.id + '">' + c.html + '</button>';
+      html += '<button class="ans ' + (c.cls || '') + '" data-v="' + c.id + '">' + c.html + '</button>';
     });
     html += '</div></main>';
     app.innerHTML = html;
     bindBar();
 
-    var st = document.getElementById('stage');
-    if (st) {
-      var tapCounter = 0;
-      Array.prototype.forEach.call(st.querySelectorAll('.balloon-btn'), function (b) {
-        b.onclick = function () {
-          tapCounter++;
-          playPopSound(tapCounter);
-        };
-      });
-    }
-
-    var replayCryBtn = document.getElementById('replay-animal-cry');
-    if (replayCryBtn && q.animalSoundObj) {
-      replayCryBtn.onclick = function () {
-        clearAnimalSoundTimer();
-        playAnimalCryNow(q.animalSoundObj);
-      };
-    }
-
     if (q.animalSoundObj) {
-      playQuestionThenAnimalCry(activeSpeaker, q.prompt, q.animalSoundObj);
+      playQuestionThenAnimalCry(speakerKey, q.prompt, q.animalSoundObj);
+      var replayBtn = document.getElementById('replay-animal-cry');
+      if (replayBtn) {
+        replayBtn.onclick = function () {
+          clearAnimalSoundTimer();
+          playAnimalCryNow(q.animalSoundObj);
+        };
+      }
     } else {
-      playLineVoice(activeSpeaker, q.prompt);
-    }
-
-    var sayEl = app.querySelector('.say');
-    if (sayEl) {
-      sayEl.style.cursor = 'pointer';
-      sayEl.onclick = function () {
-        if (q.animalSoundObj) {
-          playQuestionThenAnimalCry(activeSpeaker, q.prompt, q.animalSoundObj);
-        } else {
-          playLineVoice(activeSpeaker, q.prompt);
-        }
-      };
+      playLineVoice(speakerKey, q.prompt);
     }
 
     Array.prototype.forEach.call(app.querySelectorAll('.ans'), function (b) {
-      b.onclick = function () {
-        var cid = b.getAttribute('data-id');
-        if ((mode === 'ms_compter' || mode === 'ms_initiales') && cid) {
-          var cSpk = b.getAttribute('data-speaker') || (mode === 'ms_initiales' ? 'aya' : 'yao');
-          playLineVoice(cSpk, cid);
-        }
-        answer(b);
-      };
+      b.onclick = function () { pickAns(b); };
     });
   }
 
-  function answer(btn) {
+  function playTraceLetterAudio(fileName, fallbackText) {
+    if (!sound || isPlayingVideoOverlay) return;
+    try {
+      if (activeVoiceAudio) {
+        activeVoiceAudio.pause();
+        activeVoiceAudio.currentTime = 0;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      var baseName = String(fileName || '').replace(/\.mp3$/i, '');
+      var candidates = [
+        AUDIO_BASE_PATH + encodeURIComponent(baseName + '.mp3'),
+        AUDIO_BASE_PATH + encodeURIComponent(baseName + '.wav'),
+        AUDIO_BASE_PATH + encodeURIComponent(baseName + '.m4a')
+      ];
+      var idx = 0;
+      function tryNext() {
+        if (idx >= candidates.length) {
+          speakFallback(fallbackText);
+          return;
+        }
+        var aud = new Audio(candidates[idx++]);
+        activeVoiceAudio = aud;
+        aud.addEventListener('error', tryNext, { once: true });
+        aud.play().catch(tryNext);
+      }
+      tryNext();
+    } catch (e) {
+      speakFallback(fallbackText);
+    }
+  }
+
+  function playSilentMp3(relativePath) {
+    if (!sound || isPlayingVideoOverlay) return;
+    try {
+      var aud = new Audio(encodeURI(relativePath));
+      aud.addEventListener('error', function () {}, { once: true });
+      aud.play().catch(function () {});
+    } catch (e) {}
+  }
+
+  function buildDenseRail(strokeDef) {
+    var rawPts = [];
+    if (strokeDef.type === 'arc') {
+      var steps = 140;
+      for (var i = 0; i <= steps; i++) {
+        var ang = strokeDef.a0 + ((strokeDef.a1 - strokeDef.a0) * i) / steps;
+        rawPts.push({
+          x: strokeDef.cx + Math.cos(ang) * strokeDef.rx,
+          y: strokeDef.cy + Math.sin(ang) * strokeDef.ry
+        });
+      }
+    } else if (strokeDef.type === 'beziers') {
+      strokeDef.curves.forEach(function (c, cIdx) {
+        var bSteps = 55;
+        for (var j = (cIdx === 0 ? 0 : 1); j <= bSteps; j++) {
+          var t = j / bSteps;
+          var mt = 1 - t;
+          var x = mt * mt * mt * c[0][0] + 3 * mt * mt * t * c[1][0] + 3 * mt * t * t * c[2][0] + t * t * t * c[3][0];
+          var y = mt * mt * mt * c[0][1] + 3 * mt * mt * t * c[1][1] + 3 * mt * t * t * c[2][1] + t * t * t * c[3][1];
+          rawPts.push({ x: x, y: y });
+        }
+      });
+    } else if (strokeDef.type === 'polyline') {
+      var pts = strokeDef.points;
+      for (var k = 0; k < pts.length - 1; k++) {
+        var p0 = pts[k], p1 = pts[k + 1];
+        var segDist = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+        var segSteps = Math.max(20, Math.ceil(segDist / 2));
+        for (var s = (k === 0 ? 0 : 1); s <= segSteps; s++) {
+          rawPts.push({
+            x: p0[0] + ((p1[0] - p0[0]) * s) / segSteps,
+            y: p0[1] + ((p1[1] - p0[1]) * s) / segSteps
+          });
+        }
+      }
+    }
+
+    // Ré-échantillonnage uniforme par longueur d'arc (1 point tous les ~2.5 px)
+    var cumDist = [0];
+    for (var m = 1; m < rawPts.length; m++) {
+      cumDist.push(cumDist[m - 1] + Math.hypot(rawPts[m].x - rawPts[m - 1].x, rawPts[m].y - rawPts[m - 1].y));
+    }
+    var totalLen = cumDist[cumDist.length - 1] || 1;
+    var sampleCount = Math.max(40, Math.round(totalLen / 2.5));
+    var dense = [];
+    var cursor = 0;
+    for (var idx = 0; idx <= sampleCount; idx++) {
+      var targetD = (totalLen * idx) / sampleCount;
+      while (cursor < cumDist.length - 2 && cumDist[cursor + 1] < targetD) {
+        cursor++;
+      }
+      var d0 = cumDist[cursor];
+      var d1 = cumDist[cursor + 1];
+      var frac = d1 > d0 ? (targetD - d0) / (d1 - d0) : 0;
+      dense.push({
+        x: rawPts[cursor].x + (rawPts[cursor + 1].x - rawPts[cursor].x) * frac,
+        y: rawPts[cursor].y + (rawPts[cursor + 1].y - rawPts[cursor].y) * frac,
+        dist: targetD
+      });
+    }
+    return { points: dense, totalLen: totalLen };
+  }
+
+  function setupRailTraceGame(traceData, guide) {
+    var canvas = document.getElementById('trace-canvas');
+    var railBox = document.getElementById('trace-rail-box');
+    if (!canvas || !railBox || !traceData) return;
+
+    var logicalSize = 340;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = logicalSize * dpr;
+    canvas.height = logicalSize * dpr;
+
+    var ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    // Construction de tous les rails de la lettre (traits 1, 2, 3...)
+    var rails = traceData.strokes.map(function (st) {
+      return buildDenseRail(st);
+    });
+
+    var activeStrokeIdx = 0;
+    var currentPointIdx = 0; // Progression mathématique verrouillée de 0 à points.length - 1
+    var isDraggingHandle = false;
+    var particles = [];
+    var animFrameId = null;
+    var pulsePhase = 0;
+
+    var TOUCH_TOLERANCE_PX = 62; // Tolérance tactile autour du rail (~60 px)
+    var MAX_STEP_PX = 18;        // Anti-triche : avance maximale par événement (pas de saut/coupe de virage)
+
+    var STROKE_COLORS = ['#7C52B5', '#E47C43', '#10B981', '#2563EB'];
+
+    function spawnSparks(x, y, count) {
+      var sparkColors = ['#FACC15', '#F97316', '#34D399', '#A855F7', '#38BDF8'];
+      for (var i = 0; i < count; i++) {
+        var ang = Math.random() * Math.PI * 2;
+        var spd = 1.2 + Math.random() * 2.8;
+        particles.push({
+          x: x,
+          y: y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 0.6,
+          life: 1.0,
+          size: 4 + Math.random() * 4,
+          color: sparkColors[i % sparkColors.length]
+        });
+      }
+    }
+
+    function drawRailPath(pts, fromIdx, toIdx) {
+      if (toIdx <= fromIdx || pts.length < 2) return;
+      ctx.beginPath();
+      ctx.moveTo(pts[fromIdx].x, pts[fromIdx].y);
+      for (var i = fromIdx + 1; i <= toIdx; i++) {
+        ctx.lineTo(pts[i].x, pts[i].y);
+      }
+      ctx.stroke();
+    }
+
+    function drawStarShape(cx, cy, r, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (var i = 0; i < 10; i++) {
+        var rad = i % 2 === 0 ? r : r * 0.45;
+        var a = (i * Math.PI) / 5 - Math.PI / 2;
+        var px = cx + Math.cos(a) * rad;
+        var py = cy + Math.sin(a) * rad;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderFrame() {
+      if (!document.getElementById('trace-canvas')) {
+        cancelAnimationFrame(animFrameId);
+        return;
+      }
+      pulsePhase += 0.08;
+      ctx.clearRect(0, 0, logicalSize, logicalSize);
+
+      // Lignes repères discrètes en arrière-plan
+      ctx.save();
+      ctx.strokeStyle = 'rgba(139, 100, 196, 0.14)';
+      ctx.lineWidth = 2;
+      [62, 170, 278].forEach(function (yLine, idx) {
+        ctx.beginPath();
+        ctx.setLineDash(idx === 1 ? [8, 8] : []);
+        ctx.moveTo(26, yLine);
+        ctx.lineTo(logicalSize - 26, yLine);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // 1. Dessiner toutes les rainures grises épaisses (48 px de large) de la lettre
+      rails.forEach(function (rail, rIdx) {
+        var pts = rail.points;
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Bordure extérieure de la rainure
+        ctx.lineWidth = 50;
+        ctx.strokeStyle = rIdx === activeStrokeIdx ? '#CBD5E1' : '#E2E8F0';
+        drawRailPath(pts, 0, pts.length - 1);
+
+        // Intérieur creux de la rainure grise
+        ctx.lineWidth = 42;
+        ctx.strokeStyle = rIdx === activeStrokeIdx ? '#E2E8F0' : '#F1F5F9';
+        drawRailPath(pts, 0, pts.length - 1);
+
+        // Axe pointillé central pour guider l'œil
+        ctx.lineWidth = 3;
+        ctx.setLineDash([7, 7]);
+        ctx.strokeStyle = '#94A3B8';
+        drawRailPath(pts, 0, pts.length - 1);
+        ctx.restore();
+      });
+
+      // 2. Remplir en couleur vive les traits déjà validés + la portion parcourue du rail actif
+      rails.forEach(function (rail, rIdx) {
+        var pts = rail.points;
+        var fillColor = STROKE_COLORS[rIdx % STROKE_COLORS.length];
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 42;
+        ctx.strokeStyle = fillColor;
+        if (rIdx < activeStrokeIdx) {
+          drawRailPath(pts, 0, pts.length - 1);
+        } else if (rIdx === activeStrokeIdx && currentPointIdx > 0) {
+          drawRailPath(pts, 0, currentPointIdx);
+        }
+        ctx.restore();
+      });
+
+      // 3. Repères visuels sur le rail actif : point de départ vert pulsant, flèche directionnelle et poignée tactile
+      if (!locked && activeStrokeIdx < rails.length) {
+        var activeRail = rails[activeStrokeIdx];
+        var pts = activeRail.points;
+        var startPt = pts[0];
+        var curPt = pts[currentPointIdx];
+
+        // Point de départ vert pulsant (si on est encore au début du trait)
+        if (currentPointIdx < 6) {
+          var startPulseR = 23 + Math.sin(pulsePhase * 1.4) * 5;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(startPt.x, startPt.y, startPulseR, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.28)';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Pastille d'arrivée (drapeau/cible visuelle)
+        var endPt = pts[pts.length - 1];
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(endPt.x, endPt.y, 13, 0, Math.PI * 2);
+        ctx.fillStyle = '#FCD34D';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#D97706';
+        ctx.stroke();
+        ctx.restore();
+
+        // Flèche animée juste devant la poignée indiquant la direction immédiate du rail
+        var lookAheadIdx = Math.min(pts.length - 1, currentPointIdx + 14);
+        if (lookAheadIdx > currentPointIdx) {
+          var aheadPt = pts[lookAheadIdx];
+          var dirAngle = Math.atan2(aheadPt.y - curPt.y, aheadPt.x - curPt.x);
+          var arrowOffset = 34 + Math.sin(pulsePhase * 1.8) * 5;
+          var ax = curPt.x + Math.cos(dirAngle) * arrowOffset;
+          var ay = curPt.y + Math.sin(dirAngle) * arrowOffset;
+
+          ctx.save();
+          ctx.translate(ax, ay);
+          ctx.rotate(dirAngle);
+          ctx.fillStyle = '#10B981';
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(13, 0);
+          ctx.lineTo(-7, -10);
+          ctx.lineTo(-3, 0);
+          ctx.lineTo(-7, 10);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Grosse poignée tactile verrouillée sur curPt
+        var handleR = isDraggingHandle ? 26 : 23;
+        ctx.save();
+        // Halo pulsant autour de la poignée
+        ctx.beginPath();
+        ctx.arc(curPt.x, curPt.y, handleR + 6 + Math.sin(pulsePhase) * 3, 0, Math.PI * 2);
+        ctx.fillStyle = isDraggingHandle ? 'rgba(245, 158, 11, 0.34)' : 'rgba(16, 185, 129, 0.32)';
+        ctx.fill();
+
+        // Corps principal de la poignée
+        ctx.beginPath();
+        ctx.arc(curPt.x, curPt.y, handleR, 0, Math.PI * 2);
+        ctx.fillStyle = isDraggingHandle ? '#F59E0B' : '#10B981';
+        ctx.fill();
+        ctx.lineWidth = 4.5;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+
+        // Centre lumineux de la poignée
+        ctx.beginPath();
+        ctx.arc(curPt.x, curPt.y, 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 4. Mise à jour et rendu des étincelles / étoiles
+      for (var p = particles.length - 1; p >= 0; p--) {
+        var pt = particles[p];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.06;
+        pt.life -= 0.032;
+        if (pt.life <= 0) {
+          particles.splice(p, 1);
+        } else {
+          drawStarShape(pt.x, pt.y, pt.size, pt.color, pt.life);
+        }
+      }
+
+      animFrameId = requestAnimationFrame(renderFrame);
+    }
+
+    function getLogicalCoords(ev) {
+      var rect = canvas.getBoundingClientRect();
+      var clientX = ev.touches && ev.touches.length ? ev.touches[0].clientX : ev.clientX;
+      var clientY = ev.touches && ev.touches.length ? ev.touches[0].clientY : ev.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * logicalSize,
+        y: ((clientY - rect.top) / rect.height) * logicalSize
+      };
+    }
+
+    function updateStrokePills() {
+      for (var idx = 0; idx < rails.length; idx++) {
+        var pill = document.getElementById('stroke-pill-' + idx);
+        if (!pill) continue;
+        pill.classList.remove('active', 'done');
+        if (idx < activeStrokeIdx) pill.classList.add('done');
+        else if (idx === activeStrokeIdx) pill.classList.add('active');
+      }
+    }
+
+    function advanceAlongRail(pointerPt) {
+      if (locked || activeStrokeIdx >= rails.length) return;
+      var activeRail = rails[activeStrokeIdx];
+      var pts = activeRail.points;
+      var curPt = pts[currentPointIdx];
+
+      // Vérifier la tolérance tactile (~60 px autour du trait)
+      var distFromCurrent = Math.hypot(pointerPt.x - curPt.x, pointerPt.y - curPt.y);
+      if (distFromCurrent > TOUCH_TOLERANCE_PX + 28) {
+        return;
+      }
+
+      // Projection exacte 1:1 sur le rail vers l'avant (sans avance artificielle devant la souris)
+      // Anti-triche : fenêtre courte vers l'avant (+1 à +12 points) pour empêcher de couper un virage
+      var searchWindow = 12;
+      var maxIdx = Math.min(pts.length - 1, currentPointIdx + searchWindow);
+      var bestIdx = currentPointIdx;
+      var bestDist = distFromCurrent;
+
+      for (var cand = currentPointIdx + 1; cand <= maxIdx; cand++) {
+        var cPt = pts[cand];
+        var arcStep = cPt.dist - curPt.dist;
+        if (arcStep > MAX_STEP_PX) break;
+        var d = Math.hypot(pointerPt.x - cPt.x, pointerPt.y - cPt.y);
+        if (d <= TOUCH_TOLERANCE_PX && d < bestDist) {
+          bestDist = d;
+          bestIdx = cand;
+        }
+      }
+
+      if (bestIdx > currentPointIdx) {
+        var prevIdx = currentPointIdx;
+        currentPointIdx = bestIdx;
+        var newPt = pts[currentPointIdx];
+        spawnSparks(newPt.x, newPt.y, 3);
+
+        // Petit retour sonore doux tous les ~15% du rail
+        var prevPct = Math.floor((prevIdx / (pts.length - 1)) * 7);
+        var curPct = Math.floor((currentPointIdx / (pts.length - 1)) * 7);
+        if (curPct > prevPct) {
+          playPopSound(curPct + 1);
+        }
+
+        // Le rail actif atteint 100%
+        if (currentPointIdx >= pts.length - 1) {
+          spawnSparks(newPt.x, newPt.y, 16);
+          activeStrokeIdx++;
+          currentPointIdx = 0;
+          isDraggingHandle = false;
+          updateStrokePills();
+
+          if (activeStrokeIdx >= rails.length) {
+            // Lettre entièrement complétée !
+            locked = true;
+            railBox.classList.add('ok');
+            addStar();
+            playWinSound();
+            round++;
+            celebrate();
+            timer = setTimeout(next, 1200);
+          } else {
+            // Validation du trait N et apparition automatique de la poignée au début du trait N+1
+            playPopSound(6);
+          }
+        }
+      }
+    }
+
+    function onPointerDown(ev) {
+      if (locked || activeStrokeIdx >= rails.length) return;
+      ev.preventDefault();
+      var pt = getLogicalCoords(ev);
+      var curPt = rails[activeStrokeIdx].points[currentPointIdx];
+      var distToHandle = Math.hypot(pt.x - curPt.x, pt.y - curPt.y);
+      if (distToHandle <= TOUCH_TOLERANCE_PX) {
+        isDraggingHandle = true;
+        if (canvas.setPointerCapture && ev.pointerId !== undefined) {
+          try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+        }
+        spawnSparks(curPt.x, curPt.y, 5);
+        playPopSound(1);
+      }
+    }
+
+    function onPointerMove(ev) {
+      if (!isDraggingHandle || locked) return;
+      ev.preventDefault();
+      var pt = getLogicalCoords(ev);
+      advanceAlongRail(pt);
+    }
+
+    function onPointerUp(ev) {
+      if (!isDraggingHandle) return;
+      isDraggingHandle = false;
+      if (canvas.releasePointerCapture && ev.pointerId !== undefined) {
+        try { canvas.releasePointerCapture(ev.pointerId); } catch (e) {}
+      }
+      // Si le joueur relâche avant d'atteindre la fin du rail actif (point de repos), retour au début (0%)
+      if (!locked && activeStrokeIdx < rails.length && currentPointIdx > 0) {
+        currentPointIdx = 0;
+        playWrongSound();
+      }
+    }
+
+    canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointerup', onPointerUp);
+    canvas.addEventListener('pointercancel', onPointerUp);
+
+    animFrameId = requestAnimationFrame(renderFrame);
+  }
+
+  function pickAns(btn) {
     if (locked) return;
-    if (btn.getAttribute('data-id') === q.correct) {
+    if (btn.getAttribute('data-v') === q.correct) {
       locked = true;
       clearAnimalSoundTimer();
       btn.classList.add('ok');
       addStar();
-      round++;
       playWinSound();
-      var who = q.charObj ? q.charObj : (q.guideChar ? q.guideChar : pickSpeakerChar(q.speakerRole || defaultSpeakerForMode(mode)));
-      var word = pick(PRAISE_CI);
-      playLineVoice(who.name === 'Yao' ? 'yao' : 'aya', word);
-      var pop = document.createElement('div');
-      pop.className = 'pop';
-      pop.innerHTML = '<div class="pop-in"><div class="bubble">' + word + '</div>' + charImg(who) + STAR + '</div>';
-      document.body.appendChild(pop);
-      setTimeout(function () { pop.remove(); }, 1150);
-      timer = setTimeout(next, 1450);
+      round++;
+      celebrate();
+      timer = setTimeout(next, 1150);
     } else {
       btn.classList.remove('no');
       void btn.offsetWidth;
       btn.classList.add('no');
       playWrongSound();
+      if (q.animalSoundObj) {
+        clearAnimalSoundTimer();
+        playAnimalCryNow(q.animalSoundObj);
+      } else {
+        var guide = q.guideChar || pick(CHARS);
+        playLineVoice(guide.name.toLowerCase(), q.prompt);
+      }
     }
   }
 
-  function renderFinishScreen() {
-    playFinishSound();
-    var tot = totalRoundsForSection();
-    var row = '';
-    for (var i = 0; i < Math.min(tot, 10); i++) row += STAR;
-    app.innerHTML = topBar(true).replace(/<div class="progress-wrap">[\s\S]*?<\/div><\/div>/, '<div class="score">' + STAR + '<span>' + getStars() + '</span></div>') +
-      '<main class="finish">' +
-        '<h2>Bravo ! Félicitations !</h2>' +
-        '<p class="finish-sub">Tu as réussi les ' + tot + ' manches !</p>' +
-        '<div class="row">' + row + '</div>' +
-        '<div class="kids">' + shuffle(CHARS).map(function (c) { return charImg(c); }).join('') + '</div>' +
-        '<button class="big" id="again2">Rejouer</button>' +
-        '<button class="big alt" id="menu">Autre jeu</button>' +
-      '</main>';
-    bindBar();
-    document.getElementById('again2').onclick = function () { start(mode); };
-    document.getElementById('menu').onclick = showHome;
+  function celebrate() {
+    var d = document.createElement('div');
+    d.className = 'pop';
+    var praise = pick(PRAISE_CI);
+    var hero = q.guideChar || pick(CHARS);
+    playLineVoice(hero.name.toLowerCase(), praise);
+    d.innerHTML = '<div class="pop-in">' +
+      charImg(hero, '') +
+      STAR +
+      '<div class="bubble">' + praise + '</div>' +
+    '</div>';
+    document.body.appendChild(d);
+    setTimeout(function () { d.remove(); }, 1100);
   }
 
-  function finish() {
-    locked = true;
+  function next() {
+    locked = false;
     clearAnimalSoundTimer();
-    playCutsceneVideo(SUCCESS_VIDEO, renderFinishScreen, { label: 'Vidéo de réussite' });
+    var tot = totalRoundsForSection();
+    if (round >= tot) {
+      var sectionTitle = selectedSection === 'ps'
+        ? 'Petite Section'
+        : (selectedSection === 'gs' ? 'Grande Section' : 'Moyenne Section');
+      playCutsceneVideo(SUCCESS_VIDEO, function () {
+        renderFinishScreen(sectionTitle);
+      }, { label: 'Bravo ! Vidéo de réussite' });
+      return;
+    }
+    q = makeQuestion();
+    render();
   }
 
-  var START_LOGO_SRC = IMAGES_BASE_PATH + 'kling_20261209_IMAGE_A_vibrant__5244_3.png';
-
-  function revealParentChoiceAfterOpening() {
-    app.hidden = false;
-    renderParentSectionChoice();
-    if (musicOn && !musicStarted) startBackgroundMusic();
+  function renderFinishScreen(sectionTitle) {
+    var tot = totalRoundsForSection();
+    var starsHtml = '';
+    for (var i = 0; i < tot; i++) {
+      starsHtml += STAR.replace('<svg ', '<svg style="animation-delay:' + (i * 0.03) + 's" ');
+    }
+    var finishChars = shuffle(CHARS).slice(0, 3);
+    app.innerHTML = topBar(false) + '<main><div class="finish">' +
+      '<div class="kids">' + finishChars.map(function (c) { return charImg(c, ''); }).join('') + '</div>' +
+      '<h2>Bravo !</h2>' +
+      '<p class="finish-sub">' + sectionTitle + ' • ' + tot + ' / ' + tot + ' manches réussies</p>' +
+      '<div class="row">' + starsHtml + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">' +
+        '<button class="big" id="again">Rejouer</button>' +
+        '<button class="big alt" id="backMenu">Autres jeux</button>' +
+      '</div>' +
+    '</div></main>';
+    bindBar();
+    playFinishSound();
+    playLineVoice(finishChars[0].name.toLowerCase(), 'Bravo !');
+    document.getElementById('again').onclick = function () { start(mode); };
+    document.getElementById('backMenu').onclick = showHome;
   }
 
-  function showStartSplash() {
-    app.hidden = true;
-    var existing = document.getElementById('start-splash');
-    if (existing) existing.remove();
-
+  function showSplashAndOpening() {
     var splash = document.createElement('div');
-    splash.id = 'start-splash';
+    splash.id = 'splash-screen';
     splash.className = 'splash-screen';
-    splash.setAttribute('role', 'dialog');
-    splash.setAttribute('aria-label', 'Aya et Yao - Cliquer pour commencer');
-
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'splash-logo-btn';
-    btn.id = 'start-game-btn';
-    btn.innerHTML =
-      '<img class="splash-logo-img" src="' + encodeURI(START_LOGO_SRC) + '" alt="Aya et Yao - Les Petits Malins d’Abidjan" draggable="false">' +
-      '<span class="splash-cta">Commencer ›</span>';
-
-    splash.appendChild(btn);
+    splash.innerHTML =
+      '<button type="button" class="splash-logo-btn" id="start-app-btn" aria-label="Commencer Aya et Yao">' +
+        '<img src="' + encodeURI(IMAGES_BASE_PATH + 'logo_aya_et_yao.png') + '" alt="Aya et Yao" class="splash-logo-img">' +
+        '<span class="splash-cta">▶ Jouer</span>' +
+      '</button>';
     document.body.appendChild(splash);
 
-    var launched = false;
-    function beginWithVideo() {
-      if (launched) return;
-      launched = true;
+    renderParentSectionChoice();
+
+    var started = false;
+    function enterApp() {
+      if (started) return;
+      started = true;
       globalUserInteracted = true;
       try {
         var ctx = getAudio();
@@ -3013,24 +4311,21 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
         }
       } catch (e) {}
 
-      playCutsceneVideo(OPENING_VIDEO, revealParentChoiceAfterOpening, { label: 'Vidéo d’ouverture' });
-      if (splash.parentNode) splash.parentNode.removeChild(splash);
+      splash.classList.add('hiding');
+      setTimeout(function () {
+        if (splash.parentNode) splash.parentNode.removeChild(splash);
+      }, 360);
+
+      playCutsceneVideo(OPENING_VIDEO, function () {
+        renderParentSectionChoice();
+      }, { label: 'Introduction Aya et Yao' });
     }
 
-    btn.addEventListener('click', beginWithVideo);
+    document.getElementById('start-app-btn').addEventListener('click', enterApp, { once: true });
   }
 
-  function bootApp() {
-    showStartSplash();
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootApp);
-  } else {
-    bootApp();
-  }
+  showSplashAndOpening();
 })();
 </script>
-
 </body>
 </html>
