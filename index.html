@@ -937,6 +937,46 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
   margin: 0 auto;
 }
 
+/* --- Écran « Choisis ta classe » : tout visible sans défiler --- */
+@media (max-width: 760px) {
+  .parent-gate { gap: 8px; padding: 2px 0; justify-content: flex-start; }
+  .parent-title { font-size: 1.45rem; }
+  .parent-sub { margin: 0; font-size: .92rem; }
+  .section-grid { grid-template-columns: 1fr; gap: 10px; }
+  .section-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 1fr 1fr;
+    column-gap: 14px;
+    row-gap: 2px;
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 22px;
+    box-shadow: 0 5px 0 rgba(47,48,39,.08), 0 10px 18px rgba(65,57,43,.08);
+  }
+  .section-card .section-badge-img {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: min(14vh, 96px);
+    height: min(14vh, 96px);
+    margin: 0;
+  }
+  .section-card h2 { grid-column: 2; grid-row: 1; align-self: end; font-size: 1.35rem; }
+  .section-card .section-age { grid-column: 2; grid-row: 2; align-self: start; font-size: .82rem; }
+}
+
+@media (min-width: 761px) and (max-height: 600px) {
+  .app { padding: 8px 0 10px; gap: 8px; }
+  .bar { min-height: 48px; padding: 4px 10px; }
+  .parent-gate { gap: 8px; padding: 0; }
+  .parent-title { font-size: 1.4rem; }
+  .parent-sub { display: none; }
+  .section-card { padding: 10px 12px; gap: 6px; border-radius: 22px; }
+  .section-card .section-badge-img { width: min(30vh, 110px); height: min(30vh, 110px); margin: 0; }
+  .section-card h2 { font-size: 1.3rem; }
+}
 </style>
 </head>
 <body>
@@ -2488,6 +2528,9 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
       vid.setAttribute('muted', '');
     }
     vid.volume = 1;
+    vid.addEventListener('playing', function () {
+      if (typeof opts.onPlaying === 'function') opts.onPlaying();
+    }, { once: true });
     if (vid.textTracks && vid.textTracks.length) {
       for (var tIdx = 0; tIdx < vid.textTracks.length; tIdx++) {
         vid.textTracks[tIdx].mode = 'disabled';
@@ -2986,8 +3029,6 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
           sectionPill +
         '</div>'
       : '<div class="app-brand">' +
-          '<div class="brand-avatars">' + charImg(brandPair[0]) + charImg(brandPair[1]) + '</div>' +
-          '<span>Aya et Yao</span>' +
           sectionPill +
         '</div>';
 
@@ -4311,14 +4352,21 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px;
         }
       } catch (e) {}
 
-      splash.classList.add('hiding');
-      setTimeout(function () {
-        if (splash.parentNode) splash.parentNode.removeChild(splash);
-      }, 360);
+      var splashGone = false;
+      function hideSplash() {
+        if (splashGone) return;
+        splashGone = true;
+        splash.classList.add('hiding');
+        setTimeout(function () {
+          if (splash.parentNode) splash.parentNode.removeChild(splash);
+        }, 360);
+      }
+      setTimeout(hideSplash, 4000); // sécurité si la vidéo ne démarre pas
 
       playCutsceneVideo(OPENING_VIDEO, function () {
+        hideSplash();
         renderParentSectionChoice();
-      }, { label: 'Introduction Aya et Yao' });
+      }, { label: 'Introduction Aya et Yao', onPlaying: hideSplash });
     }
 
     document.getElementById('start-app-btn').addEventListener('click', enterApp, { once: true });
