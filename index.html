@@ -952,15 +952,20 @@
 
         /* --- Achats : cadenas, barrière parentale, message --- */
         .section-card { position: relative; }
+        .section-card.locked { padding-top: 46px; }
         .lock-chip {
           position: absolute;
           top: 10px;
           right: 12px;
+          z-index: 5;
+          white-space: nowrap;
+          pointer-events: none;
           background: #26362F;
           color: #FFFFFF;
           font-family: var(--font-display);
           font-weight: 800;
           font-size: .92rem;
+          line-height: 1.2;
           padding: 4px 12px;
           border-radius: 999px;
           box-shadow: 0 3px 0 rgba(0,0,0,.18);
@@ -1045,6 +1050,8 @@
             height: min(11.5vh, 78px);
             margin: 0;
           }
+          .section-card.locked { padding-top: 38px; }
+          .section-card.locked .lock-chip { top: 8px; right: 10px; font-size: .82rem; padding: 3px 10px; }
           .section-card h2 { grid-column: 2; grid-row: 1; align-self: end; font-size: 1.25rem; }
           .section-card .section-age { grid-column: 2; grid-row: 2; align-self: start; font-size: .8rem; }
         }
@@ -1056,15 +1063,136 @@
           .parent-title { font-size: 1.4rem; }
           .parent-sub { display: none; }
           .section-card { padding: 10px 12px; gap: 6px; border-radius: 22px; }
+          .section-card.locked { padding-top: 38px; }
           .section-card .section-badge-img { width: min(30vh, 110px); height: min(30vh, 110px); margin: 0; }
           .section-card h2 { font-size: 1.3rem; }
         }
-    </style>
+    
+        .unlock-choices {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          margin-top: 12px;
+          text-align: left;
+        }
+        .unlock-option {
+          background: #F6F2E9;
+          border: 2px solid rgba(38,54,47,.12);
+          border-radius: 18px;
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .unlock-option-title {
+          font-family: var(--font-display);
+          font-weight: 800;
+          font-size: 1.04rem;
+          color: var(--ink);
+          margin: 0;
+        }
+        .unlock-key-input {
+          width: 100%;
+          padding: 10px 12px;
+          border-radius: 12px;
+          border: 2px solid rgba(38,54,47,.18);
+          background: #FFFFFF;
+          font-family: var(--font-body);
+          font-weight: 800;
+          font-size: 1rem;
+          color: var(--ink);
+          text-transform: uppercase;
+        }
+        .unlock-action-btn {
+          width: 100%;
+          padding: 11px 14px;
+          border-radius: 14px;
+          font-family: var(--font-display);
+          font-weight: 800;
+          font-size: 1.05rem;
+          color: #FFFFFF;
+          background: linear-gradient(145deg, #E47C43, #C95B26);
+          box-shadow: 0 4px 0 rgba(122,49,14,.25);
+        }
+        .unlock-action-btn.gpay {
+          background: #1F2937;
+          box-shadow: 0 4px 0 rgba(17,24,39,.35);
+        }
+        .unlock-action-btn:disabled {
+          opacity: .6;
+          cursor: wait;
+        }
+        .unlock-status {
+          min-height: 20px;
+          margin-top: 8px;
+          font-size: .92rem;
+          font-weight: 800;
+          color: #9A3412;
+          text-align: center;
+        }
+        .unlock-status.ok {
+          color: #065F46;
+        }
+
+    
+    /* Ajustements de hauteur et marges de sécurité sur Android */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .app {
+      width: min(100% - 24px, 1160px);
+      max-width: 1160px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: max(10px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .app {
+        width: calc(100% - 16px);
+        gap: 8px;
+      }
+      .tiles {
+        grid-template-rows: repeat(3, minmax(92px, 1fr));
+        gap: 8px;
+      }
+      .tile {
+        min-height: 92px;
+        padding: 8px 6px;
+        border-radius: 18px;
+      }
+      .ans {
+        min-height: 96px;
+        border-radius: 18px;
+        padding: 8px;
+      }
+      .answers.two-cols .ans {
+        min-height: 124px;
+      }
+      .trace-board-wrap {
+        min-height: 210px;
+        padding: 8px 10px;
+      }
+      .trace-rail-box {
+        max-height: min(44dvh, 270px);
+      }
+    }
+</style>
 </head>
 <body>
 
 <div class="app" id="app"></div>
 
+<script src="Unlock_Pack_System.js"></script>
 <script>
     (function () {
       var app = document.getElementById('app');
@@ -3282,21 +3410,9 @@
         };
       }
 
-      // --- ACHATS (Google Play Billing, via le pont Android « AndroidBilling ») ---
-      // Sections payantes : clé = section, valeur = ID du produit dans la Play Console.
-      var PAID_SECTIONS = { ps: 'pack_petite_section_' };
-      var BILLING = {
-        native: (typeof window.AndroidBilling !== 'undefined'),
-        ready: false,
-        owned: {},
-        prices: {}
-      };
-
+      // --- INTERFACE DE DÉBLOCAGE (logique métier déléguée à Unlock_Pack_System.js) ---
       function isSectionLocked(sec) {
-        var pid = PAID_SECTIONS[sec];
-        if (!pid) return false;
-        if (!BILLING.native) return false; // aperçu dans un navigateur : tout est débloqué
-        return !BILLING.owned[pid];
+        return !!(window.Unlock_Pack_System && window.Unlock_Pack_System.isSectionLocked(sec));
       }
 
       function showToast(msg) {
@@ -3311,78 +3427,117 @@
         setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 3500);
       }
 
-      // Appelée par Android à chaque changement (démarrage, achat réussi, erreur).
-      window.onBillingState = function (state) {
-        state = state || {};
-        BILLING.ready = true;
-        BILLING.owned = {};
-        (state.owned || []).forEach(function (pid) { BILLING.owned[pid] = true; });
-        BILLING.prices = state.prices || {};
-        if (state.message) showToast(state.message);
-        if (!selectedSection && document.getElementById('pick-ps') && !isPlayingVideoOverlay) {
-          renderParentSectionChoice();
-        }
-      };
-
-      function openParentGate(onSuccess) {
-        var old = document.getElementById('gate-overlay');
-        if (old) old.remove();
-        var a = 6 + randInt(4);
-        var b = 3 + randInt(6);
-        var good = a * b;
-        var opts = [good];
-        while (opts.length < 3) {
-          var wrong = good + (randInt(2) ? 1 : -1) * (1 + randInt(8));
-          if (wrong > 0 && opts.indexOf(wrong) < 0) opts.push(wrong);
-        }
-        opts = shuffle(opts);
-        var ov = document.createElement('div');
-        ov.id = 'gate-overlay';
-        ov.className = 'gate-overlay';
-        ov.innerHTML =
-          '<div class="gate-box" role="dialog" aria-modal="true">' +
-            '<div class="gate-lock">🔒</div>' +
-            '<h2>Réservé aux parents</h2>' +
-            '<p>Pour continuer, résous ce calcul :</p>' +
-            '<div class="gate-q">' + a + ' × ' + b + ' = ?</div>' +
-            '<div class="gate-opts">' +
-              opts.map(function (v) { return '<button type="button" class="gate-opt" data-v="' + v + '">' + v + '</button>'; }).join('') +
-            '</div>' +
-            '<button type="button" class="gate-cancel" id="gate-cancel">Annuler</button>' +
-          '</div>';
-        document.body.appendChild(ov);
-        function close() { if (ov.parentNode) ov.parentNode.removeChild(ov); }
-        ov.querySelector('#gate-cancel').onclick = close;
-        Array.prototype.forEach.call(ov.querySelectorAll('.gate-opt'), function (btn) {
-          btn.onclick = function () {
-            var ok = parseInt(btn.getAttribute('data-v'), 10) === good;
-            close();
-            if (ok) onSuccess();
-            else showToast('Mauvaise réponse. Demande à un parent !');
-          };
+      if (window.Unlock_Pack_System) {
+        window.Unlock_Pack_System.subscribe(function (state) {
+          if (state && state.message) showToast(state.message);
+          if (state && state.unlocked && state.unlocked.ps) {
+            var activeModal = document.getElementById('unlock-overlay');
+            if (activeModal) activeModal.remove();
+          }
+          if (!selectedSection && document.getElementById('pick-ps') && !isPlayingVideoOverlay) {
+            renderParentSectionChoice();
+          }
         });
       }
 
-      function startPurchase(sec) {
-        var pid = PAID_SECTIONS[sec];
-        if (!BILLING.native || !pid) return;
-        if (!BILLING.ready) {
-          showToast('Vérification des achats en cours… réessaie dans un instant.');
-          try { window.AndroidBilling.refresh(); } catch (e) {}
-          return;
-        }
-        try { window.AndroidBilling.buy(pid); }
-        catch (e) { showToast('Paiement indisponible pour le moment.'); }
-      }
+      function openUnlockModal(sec) {
+        var old = document.getElementById('unlock-overlay');
+        if (old) old.remove();
 
-      if (BILLING.native) {
-        try { window.AndroidBilling.refresh(); } catch (e) {}
+        var priceLabel = window.Unlock_Pack_System
+          ? window.Unlock_Pack_System.getPriceLabel(sec)
+          : 'Débloquer';
+
+        var ov = document.createElement('div');
+        ov.id = 'unlock-overlay';
+        ov.className = 'gate-overlay';
+        ov.innerHTML =
+          '<div class="gate-box" role="dialog" aria-modal="true" aria-labelledby="unlock-title">' +
+            '<div class="gate-lock">🔒</div>' +
+            '<h2 id="unlock-title">Débloquer la Petite Section</h2>' +
+            '<p>Choisissez une option pour un accès définitif, même hors ligne :</p>' +
+            '<div class="unlock-choices">' +
+              '<div class="unlock-option">' +
+                '<p class="unlock-option-title">1. Code d’activation</p>' +
+                '<input type="text" class="unlock-key-input" id="activation-code-input" placeholder="Ex : ACT-XXXX-XXXX" autocomplete="off">' +
+                '<button type="button" class="unlock-action-btn" id="activation-verify-btn">Valider le code</button>' +
+              '</div>' +
+              '<div class="unlock-option">' +
+                '<p class="unlock-option-title">2. Payer avec Google Pay</p>' +
+                '<button type="button" class="unlock-action-btn gpay" id="gpay-unlock-btn">Google Pay • ' + priceLabel + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="unlock-status" id="unlock-status"></div>' +
+            '<button type="button" class="gate-cancel" id="unlock-cancel">Fermer</button>' +
+          '</div>';
+        document.body.appendChild(ov);
+
+        var keyInput = ov.querySelector('#activation-code-input');
+        var verifyBtn = ov.querySelector('#activation-verify-btn');
+        var gpayBtn = ov.querySelector('#gpay-unlock-btn');
+        var statusEl = ov.querySelector('#unlock-status');
+
+        function setStatus(msg, isOk) {
+          statusEl.textContent = msg || '';
+          statusEl.classList.toggle('ok', !!isOk);
+        }
+
+        ov.querySelector('#unlock-cancel').onclick = function () {
+          if (ov.parentNode) ov.parentNode.removeChild(ov);
+        };
+
+        verifyBtn.onclick = function () {
+          if (!window.Unlock_Pack_System) return;
+          verifyBtn.disabled = true;
+          gpayBtn.disabled = true;
+          setStatus('Vérification du code d’activation…', false);
+          window.Unlock_Pack_System.verifyChariowKey(keyInput.value, sec).then(function (res) {
+            verifyBtn.disabled = false;
+            gpayBtn.disabled = false;
+            setStatus(res.message, res.ok);
+            if (res.ok) {
+              setTimeout(function () {
+                if (ov.parentNode) ov.parentNode.removeChild(ov);
+                selectedSection = sec;
+                renderHomeMenu();
+              }, 600);
+            }
+          });
+        };
+
+        gpayBtn.onclick = function () {
+          var gpayFn = window.Unlock_Pack_System &&
+            (window.Unlock_Pack_System.payWithGooglePay || window.Unlock_Pack_System.payWithGooglePlay);
+          if (typeof gpayFn !== 'function') {
+            setStatus('Google Pay n’est pas disponible sur cet appareil. Utilisez un code d’activation.', false);
+            return;
+          }
+          verifyBtn.disabled = true;
+          gpayBtn.disabled = true;
+          setStatus('Initialisation de Google Pay…', false);
+          Promise.resolve(gpayFn.call(window.Unlock_Pack_System, sec)).then(function (res) {
+            verifyBtn.disabled = false;
+            gpayBtn.disabled = false;
+            setStatus((res && res.message) || 'Paiement Google Pay interrompu.', !!(res && res.ok));
+            if (res && res.ok && !res.pending) {
+              setTimeout(function () {
+                if (ov.parentNode) ov.parentNode.removeChild(ov);
+                selectedSection = sec;
+                renderHomeMenu();
+              }, 600);
+            }
+          }).catch(function () {
+            verifyBtn.disabled = false;
+            gpayBtn.disabled = false;
+            setStatus('Google Pay n’est pas disponible sur cet appareil. Utilisez un code d’activation.', false);
+          });
+        };
       }
 
       function renderParentSectionChoice() {
         var psLocked = isSectionLocked('ps');
         var psChip = psLocked
-          ? '<span class="lock-chip">🔒 ' + (BILLING.prices[PAID_SECTIONS.ps] || 'Débloquer') + '</span>'
+          ? '<span class="lock-chip">🔒 ' + (window.Unlock_Pack_System ? window.Unlock_Pack_System.getPriceLabel('ps') : 'Débloquer') + '</span>'
           : '';
         var html = topBar(false) +
           '<main>' +
@@ -3418,7 +3573,7 @@
         bindBar();
         document.getElementById('pick-ps').onclick = function () {
           if (isSectionLocked('ps')) {
-            startPurchase('ps');
+            openUnlockModal('ps');
             return;
           }
           selectedSection = 'ps';
