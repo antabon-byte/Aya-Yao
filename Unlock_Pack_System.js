@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * AYA ET YAO — SYSTÈME CENTRAL DE DÉBLOCAGE DES PACKS PAR CLASSE
- * Version : 1.1.1
+ * Version : 1.2.0
  *
  * Responsabilités :
  * 1. Centraliser l'état des sections débloquées de façon permanente :
@@ -9,8 +9,8 @@
  *    - localStorage (persistance rapide web / WebView)
  *    - IndexedDB (persistance robuste côté appareil)
  *    - Pont optionnel vers facturation native Android (Google Play Billing)
- * 2. Fournir un point d'entrée unique pour le paiement Google Pay (Payment Request API
- *    + hook natif Android si disponible) et la vérification de clé de licence Chariow.
+ * 2. Fournir un point d'entrée unique pour l'achat sur Google Play (pont natif Android
+ *    Google Play Billing si disponible) et la vérification de clé de licence Chariow.
  * 3. Notifier instantanément l'interface (menus de classe, badges, modales, toasts)
  *    dès qu'une classe est débloquée, sans rechargement de page.
  * ============================================================================
@@ -514,8 +514,8 @@
       var timer = setTimeout(function () {
         resolve({
           ok: false,
-          code: 'GPAY_TIMEOUT',
-          message: 'Google Pay ne répond pas sur cet appareil. Utilisez un code d’activation.'
+          code: 'GPLAY_TIMEOUT',
+          message: 'Google Play ne répond pas sur cet appareil. Utilisez un code d’activation.'
         });
       }, ms);
       Promise.resolve(promise).then(
@@ -531,7 +531,7 @@
     });
   }
 
-  function payWithGooglePay(sectionId) {
+  function payWithGooglePlay(sectionId) {
     var sid = normalizeSectionId(sectionId);
     var label = getSectionLabel(sid);
 
@@ -545,19 +545,33 @@
     }
 
     try {
-      if (global.AndroidBilling && typeof global.AndroidBilling.launchGooglePay === 'function') {
-        var nativeRes = global.AndroidBilling.launchGooglePay(sid, config.amountXOF, config.currency);
+      var nativeLaunch = global.AndroidBilling &&
+        (global.AndroidBilling.launchGooglePlay || global.AndroidBilling.launchGooglePay);
+      if (typeof nativeLaunch === 'function') {
+        var nativeRes = nativeLaunch.call(global.AndroidBilling, sid, config.amountXOF, config.currency);
         if (nativeRes && typeof nativeRes.then === 'function') {
           return withPaymentTimeout(nativeRes.then(function (r) {
             if (r && r.ok) {
-              var rec = sid ? grantPermanentUnlock(sid, 'google_pay_native', { transactionId: r.transactionId || '' }) : null;
-              return { ok: true, sectionId: sid, record: rec, message: label + ' débloquée via Google Pay.' };
+              var rec = sid ? grantPermanentUnlock(sid, 'google_play_native', { transactionId: r.transactionId || '' }) : null;
+              return { ok: true, sectionId: sid, record: rec, message: label + ' débloquée via Google Play.' };
             }
-            return { ok: false, message: (r && r.message) || 'Paiement Google Pay annulé ou refusé.' };
+            return { ok: false, message: (r && r.message) || 'Achat sur Google Play annulé ou refusé.' };
           }).catch(function () {
-            return { ok: false, message: 'Paiement Google Pay annulé ou refusé.' };
+            return { ok: false, message: 'Achat sur Google Play annulé ou refusé.' };
           }), 10000);
         }
+      }
+    } catch (_) {}
+
+    try {
+      if (global.AndroidBilling && typeof global.AndroidBilling.buy === 'function') {
+        global.AndroidBilling.buy(sid);
+        return Promise.resolve({
+          ok: true,
+          pending: true,
+          sectionId: sid,
+          message: 'Ouverture de Google Play…'
+        });
       }
     } catch (_) {}
 
@@ -612,15 +626,15 @@
           if (!canPay) {
             return {
               ok: false,
-              code: 'GPAY_UNAVAILABLE',
-              message: 'Google Pay n’est pas disponible sur cet appareil. Utilisez un code d’activation.'
+              code: 'GPLAY_UNAVAILABLE',
+              message: 'Google Play n’est pas disponible sur cet appareil. Utilisez un code d’activation.'
             };
           }
           return request.show().then(function (paymentResponse) {
             var txId = (paymentResponse && paymentResponse.details && paymentResponse.details.transactionId) ||
               ('gpay_' + Date.now());
             return paymentResponse.complete('success').then(function () {
-              var rec = sid ? grantPermanentUnlock(sid, 'google_pay', { transactionId: txId }) : null;
+              var rec = sid ? grantPermanentUnlock(sid, 'google_play', { transactionId: txId }) : null;
               return {
                 ok: true,
                 sectionId: sid,
@@ -633,10 +647,10 @@
           var isAbort = err && (err.name === 'AbortError' || err.name === 'NotAllowedError');
           return {
             ok: false,
-            code: isAbort ? 'CANCELLED' : 'GPAY_ERROR',
+            code: isAbort ? 'CANCELLED' : 'GPLAY_ERROR',
             message: isAbort
-              ? 'Paiement Google Pay annulé.'
-              : 'Impossible de finaliser le paiement Google Pay sur cet appareil.'
+              ? 'Achat sur Google Play annulé.'
+              : 'Impossible de finaliser l’achat sur Google Play sur cet appareil.'
           };
         }), 10000);
       } catch (_) {}
@@ -645,7 +659,7 @@
     return Promise.resolve({
       ok: false,
       code: 'NOT_SUPPORTED',
-      message: 'Google Pay n’est pas pris en charge ici. Saisissez votre code d’activation.'
+      message: 'L’achat sur Google Play n’est pas pris en charge ici. Saisissez votre code d’activation.'
     });
   }
 
@@ -661,7 +675,7 @@
   hydrateFromStorage();
 
   var api = {
-    version: '1.1.1',
+    version: '1.2.0',
     config: config,
     SECTION_META: SECTION_META,
     normalizeSectionId: normalizeSectionId,
@@ -676,8 +690,8 @@
     grantPermanentUnlock: grantPermanentUnlock,
     revokeUnlock: revokeUnlock,
     verifyChariowKey: verifyChariowKey,
-    payWithGooglePay: payWithGooglePay,
-    payWithGooglePlay: payWithGooglePay,
+    payWithGooglePlay: payWithGooglePlay,
+    payWithGooglePay: payWithGooglePlay,
     hydrateFromStorage: hydrateFromStorage,
     subscribe: subscribe
   };
