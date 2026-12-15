@@ -1,16 +1,16 @@
 /**
  * ============================================================================
  * AYA ET YAO — SYSTÈME CENTRAL DE DÉBLOCAGE DES PACKS PAR CLASSE
- * Version : 1.2.0
+ * Version : 2.0.0
  *
  * Responsabilités :
  * 1. Centraliser l'état des sections débloquées de façon permanente :
  *    - Mémoire vive (instantanée, zéro latence)
  *    - localStorage (persistance rapide web / WebView)
  *    - IndexedDB (persistance robuste côté appareil)
- *    - Pont optionnel vers facturation native Android (Google Play Billing)
- * 2. Fournir un point d'entrée unique pour l'achat sur Google Play (pont natif Android
- *    Google Play Billing si disponible) et la vérification de clé de licence Chariow.
+ *    - Pont vers la facturation native Android (Google Play Billing)
+ * 2. Fournir un point d'entrée unique pour l'achat via Google Play Billing
+ *    (pont natif « AndroidBilling ») et la vérification de clé de licence Chariow.
  * 3. Notifier instantanément l'interface (menus de classe, badges, modales, toasts)
  *    dès qu'une classe est débloquée, sans rechargement de page.
  * ============================================================================
@@ -30,7 +30,12 @@
     productId: 'prd_hlbn4vbl',
     currency: 'XOF',
     amountXOF: 10000,
-    timeoutMs: 15000
+    timeoutMs: 15000,
+    // ID des produits (achats uniques non consommables) créés dans la Play Console.
+    // Clé = section, valeur = ID du produit. Surchargeable via window.AYA_YAO_UNLOCK_CONFIG.playProductIds
+    playProductIds: {
+      ps: 'pack_petite_section_'
+    }
   };
 
   var SECTION_META = {
@@ -61,8 +66,24 @@
     return (SECTION_META[norm] && SECTION_META[norm].label) || String(sectionId || '').toUpperCase();
   }
 
+  // --- Google Play Billing : état reçu du pont natif ---
+  var playPrices = Object.create(null);   // productId -> prix localisé (ex : "10 000 FCFA")
+  var playReady = false;
+
+  function getPlayProductId(sectionId) {
+    var norm = normalizeSectionId(sectionId);
+    var map = config.playProductIds || {};
+    return (norm && map[norm]) || '';
+  }
+
+  function hasNativeBilling() {
+    return !!(global.AndroidBilling && typeof global.AndroidBilling.buy === 'function');
+  }
+
   function getPriceLabel(sectionId) {
     var norm = normalizeSectionId(sectionId);
+    var playPid = getPlayProductId(norm);
+    if (playPid && playPrices[playPid]) return String(playPrices[playPid]);
     var customPrices = config.pricesBySection && typeof config.pricesBySection === 'object'
       ? config.pricesBySection
       : null;
@@ -204,6 +225,12 @@
   }
 
   function emitChange(detail) {
+    detail = detail || {};
+    if (!detail.unlocked) {
+      var um = {};
+      getUnlockedSections().forEach(function (id) { um[id] = true; });
+      detail.unlocked = um;
+    }
     listeners.slice().forEach(function (fn) {
       try {
         fn(detail);
@@ -509,28 +536,9 @@
       });
   }
 
-  function withPaymentTimeout(promise, ms) {
-    return new Promise(function (resolve, reject) {
-      var timer = setTimeout(function () {
-        resolve({
-          ok: false,
-          code: 'GPLAY_TIMEOUT',
-          message: 'Google Play ne répond pas sur cet appareil. Utilisez un code d’activation.'
-        });
-      }, ms);
-      Promise.resolve(promise).then(
-        function (val) {
-          clearTimeout(timer);
-          resolve(val);
-        },
-        function (err) {
-          clearTimeout(timer);
-          reject(err);
-        }
-      );
-    });
-  }
-
+  // --- Google Play Billing -------------------------------------------------
+  // Le paiement est réalisé par le code natif Android (BillingClient) exposé via
+  // window.AndroidBilling.buy(productId). Le résultat revient par window.onBillingState.
   function payWithGooglePlay(sectionId) {
     var sid = normalizeSectionId(sectionId);
     var label = getSectionLabel(sid);
@@ -544,124 +552,84 @@
       });
     }
 
-    try {
-      var nativeLaunch = global.AndroidBilling &&
-        (global.AndroidBilling.launchGooglePlay || global.AndroidBilling.launchGooglePay);
-      if (typeof nativeLaunch === 'function') {
-        var nativeRes = nativeLaunch.call(global.AndroidBilling, sid, config.amountXOF, config.currency);
-        if (nativeRes && typeof nativeRes.then === 'function') {
-          return withPaymentTimeout(nativeRes.then(function (r) {
-            if (r && r.ok) {
-              var rec = sid ? grantPermanentUnlock(sid, 'google_play_native', { transactionId: r.transactionId || '' }) : null;
-              return { ok: true, sectionId: sid, record: rec, message: label + ' débloquée via Google Play.' };
-            }
-            return { ok: false, message: (r && r.message) || 'Achat sur Google Play annulé ou refusé.' };
-          }).catch(function () {
-            return { ok: false, message: 'Achat sur Google Play annulé ou refusé.' };
-          }), 10000);
-        }
-      }
-    } catch (_) {}
-
-    try {
-      if (global.AndroidBilling && typeof global.AndroidBilling.buy === 'function') {
-        global.AndroidBilling.buy(sid);
-        return Promise.resolve({
-          ok: true,
-          pending: true,
-          sectionId: sid,
-          message: 'Ouverture de Google Play…'
-        });
-      }
-    } catch (_) {}
-
-    if (typeof PaymentRequest === 'function') {
-      try {
-        var methodData = [
-          {
-            supportedMethods: 'https://google.com/pay',
-            data: {
-              environment: config.gpayEnvironment || 'PRODUCTION',
-              apiVersion: 2,
-              apiVersionMinor: 0,
-              merchantInfo: {
-                merchantName: config.merchantName || 'Aya et Yao'
-              },
-              allowedPaymentMethods: [
-                {
-                  type: 'CARD',
-                  parameters: {
-                    allowedAuthMethods: ['PAN_ONLY', 'CRYPTOGRAM_3DS'],
-                    allowedCardNetworks: ['MASTERCARD', 'VISA']
-                  },
-                  tokenizationSpecification: {
-                    type: 'PAYMENT_GATEWAY',
-                    parameters: {
-                      gateway: config.paymentGateway || 'example',
-                      gatewayMerchantId: config.gatewayMerchantId || 'exampleGatewayMerchantId'
-                    }
-                  }
-                }
-              ]
-            }
-          }
-        ];
-
-        var details = {
-          total: {
-            label: 'Pack complet — ' + label,
-            amount: {
-              currency: config.currency || 'XOF',
-              value: String(config.amountXOF || 10000)
-            }
-          }
-        };
-
-        var request = new PaymentRequest(methodData, details);
-        var canMakePromise = typeof request.canMakePayment === 'function'
-          ? request.canMakePayment().catch(function () { return true; })
-          : Promise.resolve(true);
-
-        return withPaymentTimeout(canMakePromise.then(function (canPay) {
-          if (!canPay) {
-            return {
-              ok: false,
-              code: 'GPLAY_UNAVAILABLE',
-              message: 'Google Play n’est pas disponible sur cet appareil. Utilisez un code d’activation.'
-            };
-          }
-          return request.show().then(function (paymentResponse) {
-            var txId = (paymentResponse && paymentResponse.details && paymentResponse.details.transactionId) ||
-              ('gpay_' + Date.now());
-            return paymentResponse.complete('success').then(function () {
-              var rec = sid ? grantPermanentUnlock(sid, 'google_play', { transactionId: txId }) : null;
-              return {
-                ok: true,
-                sectionId: sid,
-                record: rec,
-                message: 'Paiement réussi ! ' + label + ' est débloquée de façon permanente.'
-              };
-            });
-          });
-        }).catch(function (err) {
-          var isAbort = err && (err.name === 'AbortError' || err.name === 'NotAllowedError');
-          return {
-            ok: false,
-            code: isAbort ? 'CANCELLED' : 'GPLAY_ERROR',
-            message: isAbort
-              ? 'Achat sur Google Play annulé.'
-              : 'Impossible de finaliser l’achat sur Google Play sur cet appareil.'
-          };
-        }), 10000);
-      } catch (_) {}
+    if (!hasNativeBilling()) {
+      return Promise.resolve({
+        ok: false,
+        code: 'NOT_SUPPORTED',
+        message: 'Le paiement Google Play n’est disponible que dans l’application installée depuis le Play Store.'
+      });
     }
 
-    return Promise.resolve({
-      ok: false,
-      code: 'NOT_SUPPORTED',
-      message: 'L’achat sur Google Play n’est pas pris en charge ici. Saisissez votre code d’activation.'
+    var productId = getPlayProductId(sid);
+    if (!productId) {
+      return Promise.resolve({
+        ok: false,
+        code: 'NO_PRODUCT',
+        message: 'Aucun produit Google Play n’est associé à cette section.'
+      });
+    }
+
+    try {
+      global.AndroidBilling.buy(productId);
+      return Promise.resolve({
+        ok: true,
+        pending: true,
+        sectionId: sid,
+        message: 'Ouverture de Google Play…'
+      });
+    } catch (_) {
+      return Promise.resolve({
+        ok: false,
+        code: 'BILLING_ERROR',
+        message: 'Impossible d’ouvrir Google Play. Réessayez dans un instant.'
+      });
+    }
+  }
+
+  function restorePurchases() {
+    if (!hasNativeBilling() || typeof global.AndroidBilling.refresh !== 'function') {
+      return Promise.resolve({
+        ok: false,
+        message: 'La restauration n’est disponible que dans l’application installée depuis le Play Store.'
+      });
+    }
+    try {
+      global.AndroidBilling.refresh();
+      return Promise.resolve({ ok: true, pending: true, message: 'Recherche de vos achats Google Play…' });
+    } catch (_) {
+      return Promise.resolve({ ok: false, message: 'Impossible de contacter Google Play.' });
+    }
+  }
+
+  // Rappel appelé par le code natif : { owned: [productId], prices: {productId: "prix"}, message }
+  function handleBillingState(state) {
+    state = state || {};
+    playReady = true;
+    if (state.prices && typeof state.prices === 'object') {
+      Object.keys(state.prices).forEach(function (pid) {
+        if (state.prices[pid]) playPrices[pid] = String(state.prices[pid]);
+      });
+    }
+    var owned = Array.isArray(state.owned) ? state.owned : [];
+    var map = config.playProductIds || {};
+    var granted = false;
+    Object.keys(map).forEach(function (sec) {
+      if (owned.indexOf(map[sec]) !== -1) {
+        var wasUnlocked = isSectionUnlocked(sec);
+        grantPermanentUnlock(sec, 'google_play', { transactionId: map[sec] });
+        if (!wasUnlocked) granted = true;
+      }
+    });
+    // Les déblocages existants (ex. code Chariow) ne sont jamais révoqués ici.
+    emitChange({
+      type: 'billing',
+      granted: granted,
+      unlockedSections: getUnlockedSections(),
+      message: state.message || ''
     });
   }
+
+  global.onBillingState = handleBillingState;
 
   function subscribe(listener) {
     if (typeof listener !== 'function') return function () {};
@@ -674,8 +642,14 @@
 
   hydrateFromStorage();
 
+  try {
+    if (hasNativeBilling() && typeof global.AndroidBilling.refresh === 'function') {
+      global.AndroidBilling.refresh();
+    }
+  } catch (_) {}
+
   var api = {
-    version: '1.2.0',
+    version: '2.0.0',
     config: config,
     SECTION_META: SECTION_META,
     normalizeSectionId: normalizeSectionId,
@@ -691,7 +665,8 @@
     revokeUnlock: revokeUnlock,
     verifyChariowKey: verifyChariowKey,
     payWithGooglePlay: payWithGooglePlay,
-    payWithGooglePay: payWithGooglePlay,
+    restorePurchases: restorePurchases,
+    hasNativeBilling: hasNativeBilling,
     hydrateFromStorage: hydrateFromStorage,
     subscribe: subscribe
   };
