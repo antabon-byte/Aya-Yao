@@ -34,9 +34,24 @@
     // ID des produits (achats uniques non consommables) créés dans la Play Console.
     // Clé = section, valeur = ID du produit. Surchargeable via window.AYA_YAO_UNLOCK_CONFIG.playProductIds
     playProductIds: {
-      ps: 'pack_petite_section_'
+      ps: 'pack_petite_section_',
+      ms: 'pack_moyenne_section_',
+      gs: 'pack_grande_section_'
+    },
+    // ID des produits Chariow (codes d'activation) par section.
+    // Si une section n'a pas d'ID propre, l'ID par défaut (productId) est utilisé.
+    chariowProductIds: {
+      ps: 'prd_hlbn4vbl',
+      ms: 'prd_2k0v4dsu',
+      gs: 'prd_pvlv8ytv'
     }
   };
+
+  function getChariowProductId(sectionId) {
+    var norm = normalizeSectionId(sectionId);
+    var map = config.chariowProductIds || {};
+    return (norm && map[norm]) || config.productId;
+  }
 
   var SECTION_META = {
     ps: { id: 'ps', label: 'Petite Section', shortLabel: 'PS' },
@@ -488,7 +503,7 @@
     }
 
     var payload = {
-      product_id: config.productId,
+      product_id: getChariowProductId(sid),
       license_key: cleanKey,
       device_identifier: getDeviceId()
     };
